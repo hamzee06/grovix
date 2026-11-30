@@ -1,13 +1,20 @@
 import { Logo } from '@/components/common/Logo'
 import { ContactRow, getContactItems } from '@/components/common/ContactLinks'
 import { nav } from '@/data/site'
-import { scrollToId } from '@/utils/scroll'
+import { goToSection } from '@/utils/scroll'
+import { Link } from '@/lib/router'
 
-const footerServices = ['Web Development', 'SEO', 'Social Media Marketing', 'Meta Ads', 'Business Development']
+const footerServices = [
+  { label: 'Web Development', slug: 'custom-website-development' },
+  { label: 'SEO', slug: 'seo' },
+  { label: 'Social Media Marketing', slug: 'social-media-marketing' },
+  { label: 'Meta Ads', slug: 'paid-social' },
+  { label: 'Business Development', slug: 'lead-generation-prospecting' },
+]
 
 export function Footer() {
   const items = getContactItems()
-  const go = (e: React.MouseEvent, href: string) => { e.preventDefault(); scrollToId(href.slice(1)) }
+  const go = (e: React.MouseEvent, href: string) => { e.preventDefault(); goToSection(href.slice(1)) }
   const linkCls = 'text-sm text-muted transition-colors hover:text-accent'
 
   return (
@@ -34,7 +41,7 @@ export function Footer() {
           <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-white">Services</h3>
           <ul className="space-y-3">
             {footerServices.map((s) => (
-              <li key={s}><a href="#services" onClick={(e) => go(e, '#services')} className={linkCls}>{s}</a></li>
+              <li key={s.slug}><Link to={`/services/${s.slug}`} className={linkCls}>{s.label}</Link></li>
             ))}
           </ul>
         </div>

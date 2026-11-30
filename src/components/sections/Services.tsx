@@ -5,7 +5,7 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
 import { services } from '@/data/services'
 import { ServiceGroups } from './ServiceGroups'
-import { inquireAbout } from '@/utils/scroll'
+import { Link } from '@/lib/router'
 import type { ServiceKey } from '@/types'
 
 const icons: Record<ServiceKey, ReactNode> = {
@@ -94,9 +94,9 @@ export function Services() {
                 </div>
                 <div className={`flex flex-1 flex-col justify-between ${s.key === 'strategy' ? 'lg:items-start' : ''}`}>
                   <Visual k={s.key} />
-                  <button type="button" onClick={() => inquireAbout(s.inquiryValue)} aria-label={`Learn more about ${s.title}`} className="mt-8 inline-flex items-center gap-1.5 self-start text-sm font-medium text-white transition-colors hover:text-accent">
+                  <Link to={`/services/${s.slug}`} aria-label={`Learn more about ${s.title}`} className="mt-8 inline-flex items-center gap-1.5 self-start text-sm font-medium text-white transition-colors hover:text-accent">
                     Learn more <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                  </button>
+                  </Link>
                 </div>
               </motion.div>
             </Reveal>

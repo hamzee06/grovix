@@ -7,6 +7,7 @@ export const services: Service[] = [
     description: 'We create beautiful, high-performing websites that turn visitors into customers.',
     capabilities: ['Business Websites', 'Landing Pages', 'E-commerce Websites', 'Custom Web Applications', 'Responsive Web Design', 'Website Optimization'],
     inquiryValue: 'Website Development',
+    slug: 'custom-website-development',
   },
   {
     key: 'seo',
@@ -14,6 +15,7 @@ export const services: Service[] = [
     description: 'Improve your search visibility and help potential customers discover your business.',
     capabilities: ['Technical SEO', 'On-page SEO', 'Keyword Research', 'Content Optimization', 'Local SEO', 'SEO Audits'],
     inquiryValue: 'SEO',
+    slug: 'seo',
   },
   {
     key: 'social',
@@ -21,6 +23,7 @@ export const services: Service[] = [
     description: 'Build a stronger online presence through strategic social media marketing.',
     capabilities: ['Social Media Strategy', 'Content Planning', 'Social Media Management', 'Brand Positioning', 'Audience Engagement', 'Content Optimization'],
     inquiryValue: 'Social Media Marketing',
+    slug: 'social-media-marketing',
   },
   {
     key: 'ads',
@@ -28,6 +31,7 @@ export const services: Service[] = [
     description: 'Reach the right audience and turn advertising budgets into meaningful business opportunities.',
     capabilities: ['Facebook Advertising', 'Instagram Advertising', 'Lead Generation', 'Retargeting', 'Campaign Management', 'Performance Optimization'],
     inquiryValue: 'Meta Ads',
+    slug: 'paid-social',
   },
   {
     key: 'bizdev',
@@ -35,6 +39,7 @@ export const services: Service[] = [
     description: 'Identify opportunities, strengthen your business strategy, and create sustainable growth.',
     capabilities: ['Business Growth Strategies', 'Lead Generation', 'Sales Funnel Optimization', 'Market Research', 'Competitor Analysis', 'Business Expansion Strategies'],
     inquiryValue: 'Business Development',
+    slug: 'lead-generation-prospecting',
   },
   {
     key: 'strategy',
@@ -42,6 +47,7 @@ export const services: Service[] = [
     description: 'Make smarter digital decisions with strategies aligned with your business goals.',
     capabilities: ['Digital Transformation', 'Marketing Strategy', 'Growth Planning', 'Competitor Research', 'Digital Roadmaps', 'Business Consulting'],
     inquiryValue: 'Digital Strategy',
+    slug: 'digital-strategy-consulting',
   },
 ]
 
@@ -51,28 +57,28 @@ export const serviceGroups: ServiceGroup[] = [
     title: 'Website Development',
     blurb: 'From custom builds to ready-to-sell stores.',
     items: [
-      { label: 'Custom Website Development', inquiryValue: 'Website Development' },
-      { label: 'E-commerce Website Development', inquiryValue: 'Website Development' },
-      { label: 'Shopify Store Development', inquiryValue: 'Website Development' },
-      { label: 'WordPress Website Development', inquiryValue: 'Website Development' },
+      { label: 'Custom Website Development', inquiryValue: 'Website Development', slug: 'custom-website-development' },
+      { label: 'E-commerce Website Development', inquiryValue: 'Website Development', slug: 'ecommerce-website-development' },
+      { label: 'Shopify Store Development', inquiryValue: 'Website Development', slug: 'shopify-store-development' },
+      { label: 'WordPress Website Development', inquiryValue: 'Website Development', slug: 'wordpress-website-development' },
     ],
   },
   {
     title: 'Digital Marketing',
     blurb: 'Get found, get followed, get customers.',
     items: [
-      { label: 'Search Engine Optimization (SEO)', inquiryValue: 'SEO' },
-      { label: 'Social Media Marketing (SMM)', inquiryValue: 'Social Media Marketing' },
-      { label: 'Paid Social', inquiryValue: 'Meta Ads' },
-      { label: 'Performance Marketing', inquiryValue: 'Meta Ads' },
+      { label: 'Search Engine Optimization (SEO)', inquiryValue: 'SEO', slug: 'seo' },
+      { label: 'Social Media Marketing (SMM)', inquiryValue: 'Social Media Marketing', slug: 'social-media-marketing' },
+      { label: 'Paid Social', inquiryValue: 'Meta Ads', slug: 'paid-social' },
+      { label: 'Performance Marketing', inquiryValue: 'Meta Ads', slug: 'performance-marketing' },
     ],
   },
   {
     title: 'Business Development',
     blurb: 'Open new doors and grow your pipeline.',
     items: [
-      { label: 'Lead Generation & Prospecting', inquiryValue: 'Business Development' },
-      { label: 'B2B Partnerships & Alliances', inquiryValue: 'Business Development' },
+      { label: 'Lead Generation & Prospecting', inquiryValue: 'Business Development', slug: 'lead-generation-prospecting' },
+      { label: 'B2B Partnerships & Alliances', inquiryValue: 'Business Development', slug: 'b2b-partnerships-alliances' },
     ],
   },
 ]

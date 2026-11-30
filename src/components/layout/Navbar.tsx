@@ -6,13 +6,16 @@ import { nav } from '@/data/site'
 import { serviceGroups } from '@/data/services'
 import { useScrolled } from '@/hooks/useScrolled'
 import { useActiveSection } from '@/hooks/useActiveSection'
-import { inquireAbout, scrollToId } from '@/utils/scroll'
+import { goToSection } from '@/utils/scroll'
+import { Link, usePathname } from '@/lib/router'
 
 const ids = nav.map((n) => n.href.slice(1))
 
 export function Navbar() {
   const scrolled = useScrolled()
-  const active = useActiveSection(ids)
+  const sectionActive = useActiveSection(ids)
+  const pathname = usePathname()
+  const active = pathname.startsWith('/services') ? 'services' : sectionActive
   const [open, setOpen] = useState(false)
   const [svc, setSvc] = useState(false) // desktop Services dropdown
   const [svcM, setSvcM] = useState(false) // mobile Services accordion
@@ -28,7 +31,7 @@ export function Navbar() {
     e.preventDefault()
     setOpen(false)
     // wait a tick so the body scroll-lock is released before scrolling
-    setTimeout(() => scrollToId(href.slice(1)), 30)
+    setTimeout(() => goToSection(href.slice(1)), 30)
   }
 
   return (
@@ -86,9 +89,7 @@ export function Navbar() {
                             <ul className="space-y-1">
                               {g.items.map((it) => (
                                 <li key={it.label}>
-                                  <button type="button" onClick={() => { setSvc(false); inquireAbout(it.inquiryValue) }} className="block w-full py-1.5 text-left text-sm text-muted transition-colors hover:text-white">
-                                    {it.label}
-                                  </button>
+                                  <Link to={`/services/${it.slug}`} onClick={() => setSvc(false)} className="block w-full py-1.5 text-left text-sm text-muted transition-colors hover:text-white">{it.label}</Link>
                                 </li>
                               ))}
                             </ul>
@@ -161,7 +162,7 @@ export function Navbar() {
                                 <ul>
                                   {g.items.map((it) => (
                                     <li key={it.label}>
-                                      <button type="button" onClick={() => { setOpen(false); setTimeout(() => inquireAbout(it.inquiryValue), 30) }} className="block w-full py-2 text-left text-base text-muted hover:text-white">{it.label}</button>
+                                      <Link to={`/services/${it.slug}`} onClick={() => setOpen(false)} className="block w-full py-2 text-left text-base text-muted hover:text-white">{it.label}</Link>
                                     </li>
                                   ))}
                                 </ul>

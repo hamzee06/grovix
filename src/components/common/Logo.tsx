@@ -1,4 +1,4 @@
-import { scrollToId } from '@/utils/scroll'
+import { navigate } from '@/lib/router'
 
 /** GROVIX wordmark — the X is a custom glyph: a crossing stroke that resolves into a growth arrow. */
 export function Logo({ className = '', onDark = true }: { className?: string; onDark?: boolean }) {
@@ -6,9 +6,13 @@ export function Logo({ className = '', onDark = true }: { className?: string; on
   const accent = onDark ? '#A3E635' : '#4D7C0F'
   return (
     <a
-      href="#home"
+      href="/"
       aria-label="GROVIX — home"
-      onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); scrollToId('home') }}
+      onClick={(e) => {
+        e.preventDefault()
+        if (window.location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
+        else navigate('/')
+      }}
       className={`inline-flex items-baseline font-display text-[1.6rem] font-bold leading-none tracking-[-0.06em] ${className}`}
       style={{ color: ink }}
     >

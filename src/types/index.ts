@@ -7,6 +7,8 @@ export interface Service {
   capabilities: string[]
   /** Value preselected in the contact form when "Learn more" is clicked */
   inquiryValue: string
+  /** Detail page: /services/<slug> */
+  slug: string
 }
 
 export interface Project {
@@ -43,7 +45,7 @@ export interface Testimonial {
 export interface ServiceGroup {
   title: string
   blurb: string
-  items: { label: string; inquiryValue: string }[]
+  items: { label: string; inquiryValue: string; slug: string }[]
 }
 
 export interface Faq {

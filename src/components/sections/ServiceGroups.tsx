@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Reveal } from '@/components/common/Reveal'
 import { serviceGroups } from '@/data/services'
-import { inquireAbout } from '@/utils/scroll'
+import { Link } from '@/lib/router'
 
 export function ServiceGroups() {
   const [open, setOpen] = useState<number | null>(null)
@@ -33,10 +33,10 @@ export function ServiceGroups() {
                   <motion.ul id={`${uid}-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="overflow-hidden border-t border-line">
                     {g.items.map((it) => (
                       <li key={it.label} className="border-b border-line last:border-b-0">
-                        <button type="button" onClick={() => inquireAbout(it.inquiryValue)} className="group flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm text-muted transition-colors hover:bg-bg hover:text-white">
+                        <Link to={`/services/${it.slug}`} className="group flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm text-muted transition-colors hover:bg-bg hover:text-white">
                           {it.label}
                           <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </motion.ul>

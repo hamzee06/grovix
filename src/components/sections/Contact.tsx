@@ -23,8 +23,8 @@ const messages: Record<InquiryError['code'], string> = {
 
 const field = 'w-full border bg-surface px-4 py-3.5 text-sm text-white placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none'
 
-export function Contact() {
-  const [form, setForm] = useState<InquiryInput>(empty)
+export function Contact({ defaultService = '' }: { defaultService?: string }) {
+  const [form, setForm] = useState<InquiryInput>({ ...empty, selectedServices: defaultService })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
   const [errMsg, setErrMsg] = useState('')
