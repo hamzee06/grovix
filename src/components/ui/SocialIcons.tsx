@@ -17,3 +17,6 @@ export const FacebookIcon = (props: SVGProps<SVGSVGElement>) => (
 export const WhatsappIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...p(props)}><path d="M3 21l1.6-4.9A8.5 8.5 0 1 1 8 19.5L3 21Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.3-1.9-1-.8.7c-.9-.4-1.7-1.200-2.100-2.100l.7-.8-1-1.900L9 9.500Z" /></svg>
 )
+export const GithubIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...p(props)}><path d="M9 19c-4 1.200-4-2-6-2.500m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21" /></svg>
+)

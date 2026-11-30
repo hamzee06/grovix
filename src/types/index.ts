@@ -27,9 +27,8 @@ export interface Project {
 
 export interface Founder {
   name: string
-  role: string
-  bio: string
   linkedin: string
+  github: string
   image?: string
 }
 
@@ -39,6 +38,12 @@ export interface Testimonial {
   designation: string
   company: string
   logo?: string
+}
+
+export interface ServiceGroup {
+  title: string
+  blurb: string
+  items: { label: string; inquiryValue: string }[]
 }
 
 export interface Faq {

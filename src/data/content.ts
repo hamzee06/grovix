@@ -104,22 +104,19 @@ export const projects: Project[] = [
 /** FOUNDERS — placeholders. Replace with real names, roles, bios, photos (/public/team/*.jpg) and LinkedIn URLs. */
 export const founders: Founder[] = [
   {
-    name: "Founder Name",
-    role: "Technology & Development",
-    bio: "Short biography placeholder. Describe this founder’s background, focus and what they bring to clients.",
+    name: "Muhammad Hamza Rafi",
     linkedin: "",
+    github: "",
   },
   {
     name: "Founder Name",
-    role: "Marketing & Digital Strategy",
-    bio: "Short biography placeholder. Describe this founder’s background, focus and what they bring to clients.",
     linkedin: "",
+    github: "",
   },
   {
     name: "Founder Name",
-    role: "Business Development & Client Relations",
-    bio: "Short biography placeholder. Describe this founder’s background, focus and what they bring to clients.",
     linkedin: "",
+    github: "",
   },
 ];
 

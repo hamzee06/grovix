@@ -1,4 +1,4 @@
-import type { Service } from '@/types'
+import type { Service, ServiceGroup } from '@/types'
 
 export const services: Service[] = [
   {
@@ -42,5 +42,37 @@ export const services: Service[] = [
     description: 'Make smarter digital decisions with strategies aligned with your business goals.',
     capabilities: ['Digital Transformation', 'Marketing Strategy', 'Growth Planning', 'Competitor Research', 'Digital Roadmaps', 'Business Consulting'],
     inquiryValue: 'Digital Strategy',
+  },
+]
+
+/** The three expandable service categories shown under the cards. Edit items freely. */
+export const serviceGroups: ServiceGroup[] = [
+  {
+    title: 'Website Development',
+    blurb: 'From custom builds to ready-to-sell stores.',
+    items: [
+      { label: 'Custom Website Development', inquiryValue: 'Website Development' },
+      { label: 'E-commerce Website Development', inquiryValue: 'Website Development' },
+      { label: 'Shopify Store Development', inquiryValue: 'Website Development' },
+      { label: 'WordPress Website Development', inquiryValue: 'Website Development' },
+    ],
+  },
+  {
+    title: 'Digital Marketing',
+    blurb: 'Get found, get followed, get customers.',
+    items: [
+      { label: 'Search Engine Optimization (SEO)', inquiryValue: 'SEO' },
+      { label: 'Social Media Marketing (SMM)', inquiryValue: 'Social Media Marketing' },
+      { label: 'Paid Social', inquiryValue: 'Meta Ads' },
+      { label: 'Performance Marketing', inquiryValue: 'Meta Ads' },
+    ],
+  },
+  {
+    title: 'Business Development',
+    blurb: 'Open new doors and grow your pipeline.',
+    items: [
+      { label: 'Lead Generation & Prospecting', inquiryValue: 'Business Development' },
+      { label: 'B2B Partnerships & Alliances', inquiryValue: 'Business Development' },
+    ],
   },
 ]

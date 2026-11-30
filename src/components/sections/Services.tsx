@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
 import { services } from '@/data/services'
+import { ServiceGroups } from './ServiceGroups'
 import { inquireAbout } from '@/utils/scroll'
 import type { ServiceKey } from '@/types'
 
@@ -101,6 +102,7 @@ export function Services() {
             </Reveal>
           ))}
         </div>
+        <ServiceGroups />
       </div>
     </section>
   )

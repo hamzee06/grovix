@@ -1,7 +1,7 @@
 import { User } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
-import { LinkedinIcon } from '@/components/ui/SocialIcons'
+import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
 import { founders } from '@/data/content'
 import { site } from '@/data/site'
 
@@ -32,7 +32,7 @@ export function About() {
               <div className="card group h-full overflow-hidden transition-colors hover:border-accent/50">
                 <div className="relative aspect-[4/4.2] border-b border-line bg-gradient-to-br from-surface to-bg">
                   {f.image ? (
-                    <img src={f.image} alt={`${f.name}, ${f.role}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <img src={f.image} alt={`${f.name}, GROVIX founder`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   ) : (
                     <div className="grid h-full place-items-center text-line" role="img" aria-label="Founder photo placeholder"><User size={72} strokeWidth={1} /></div>
                   )}
@@ -40,13 +40,18 @@ export function About() {
                 </div>
                 <div className="p-6">
                   <h3 className="font-display text-xl font-semibold">{f.name}</h3>
-                  <p className="mt-1 text-sm text-accent">{f.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{f.bio}</p>
-                  {f.linkedin ? (
-                    <a href={f.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on LinkedIn`} className="mt-5 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><LinkedinIcon /> LinkedIn</a>
-                  ) : (
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm text-muted/60"><LinkedinIcon /> LinkedIn{site.showPlaceholderHints && <span className="placeholder-hint">Link placeholder</span>}</span>
-                  )}
+                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                    {([
+                      { label: 'LinkedIn', href: f.linkedin, Icon: LinkedinIcon },
+                      { label: 'GitHub', href: f.github, Icon: GithubIcon },
+                    ] as const).map(({ label, href, Icon }) =>
+                      href ? (
+                        <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on ${label}`} className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><Icon /> {label}</a>
+                      ) : (
+                        <span key={label} className="inline-flex items-center gap-2 text-sm text-muted/60"><Icon /> {label}{site.showPlaceholderHints && <span className="placeholder-hint">Link placeholder</span>}</span>
+                      ),
+                    )}
+                  </div>
                 </div>
               </div>
             </Reveal>
