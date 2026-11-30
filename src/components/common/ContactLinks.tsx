@@ -8,7 +8,7 @@ interface Item { label: string; icon: ReactNode; href: string; display: string; 
 export function getContactItems(): Item[] {
   return [
     { label: 'Business Email', icon: <Mail size={18} aria-hidden="true" />, href: site.email ? `mailto:${site.email}` : '', display: site.email, placeholder: 'your-email@yourdomain.com' },
-    { label: 'WhatsApp', icon: <WhatsappIcon />, href: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : '', display: site.whatsapp ? `+${site.whatsapp.replace(/\D/g, '')}` : '', placeholder: '+00 000 000 0000' },
+    { label: 'WhatsApp', icon: <WhatsappIcon />, href: site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : '', display: site.whatsapp ? site.whatsapp.replace(/\D/g, '') : '', placeholder: '+00 000 000 0000' },
     { label: 'LinkedIn', icon: <LinkedinIcon />, href: site.linkedin, display: 'LinkedIn', placeholder: 'LinkedIn page' },
     { label: 'Instagram', icon: <InstagramIcon />, href: site.instagram, display: 'Instagram', placeholder: 'Instagram profile' },
     { label: 'Facebook', icon: <FacebookIcon />, href: site.facebook, display: 'Facebook', placeholder: 'Facebook page' },

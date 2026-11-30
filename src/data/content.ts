@@ -70,7 +70,7 @@ export const projects: Project[] = [
     id: "MZCleaners", // unique, no spaces
     name: "MZ Cleaners", // project name
     industry: "Cleaning Services", // industry or sector
-    services: ["SEO", "Meta Ads"],
+    services: ["SEO", "Business Development"], // services provided
     description: "Search and paid-social marketing for a Manchester residential and commercial cleaning company, helping its services and local areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     id: "MZWorks", // unique, no spaces
     name: "MZ Works", // project name
     industry: "Property Maintenance & Trades",
-    services: ["SEO", "Meta Ads"],
+    services: ["SEO", "Business Development"],
     description: "Search and paid-social marketing for a Manchester multi-trade property maintenance contractor, helping its trade services and coverage areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
