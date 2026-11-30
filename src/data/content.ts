@@ -107,6 +107,7 @@ export const founders: Founder[] = [
     name: "Muhammad Hamza Rafi",
     linkedin: "",
     github: "",
+    image: "/team/hamza.jpg",
   },
   {
     name: "Founder Name",
