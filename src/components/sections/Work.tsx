@@ -8,7 +8,7 @@ import { scrollToId } from '@/utils/scroll'
 import type { Project } from '@/types'
 
 function Mockup({ p }: { p: Project }) {
-  if (p.image) return <img src={p.image} alt={`${p.name} website screenshot`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+  if (p.image) return <img src={p.image} alt={`${p.name} website screenshot`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
   const chrome = (
     <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
       <i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" />
@@ -43,9 +43,11 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="section-y">
       <div className="container-x">
         <SectionHeading id="work-title" eyebrow="Our Work" title="Selected work." text="Explore the digital experiences and creative solutions behind our work." />
-        <p className="mt-6 inline-block border border-dashed border-accent/40 px-3 py-1.5 text-xs text-accent/90">
-          The projects below are concept demonstrations, not client work. Real projects will be added as they launch.
-        </p>
+        {projects.every((p) => p.kind === 'concept') && (
+          <p className="mt-6 inline-block border border-dashed border-accent/40 px-3 py-1.5 text-xs text-accent/90">
+            The projects below are concept demonstrations, not client work. Real projects will be added as they launch.
+          </p>
+        )}
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {projects.map((p, i) => (

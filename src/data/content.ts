@@ -64,7 +64,7 @@ export const projects: Project[] = [
     description: "One or two sentences about what you built and for whom.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "store", // only used if there is no image
-    image: "/public/mzcleaners.png", // screenshot, see step 2
+    image: "/mzcleaners.png", // screenshot, see step 2
     url: "https://mzcleaners.co.uk/", // optional live link
   },
   {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     description: "One or two sentences about what you built and for whom.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "store", // only used if there is no image
-    image: "/public/mzworks.png", // screenshot, see step 2
+    image: "/mzworks.png", // screenshot, see step 2
     url: "https://www.mzworks.co.uk/", // optional live link
   },
   {
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     description: "One or two sentences about what you built and for whom.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "store", // only used if there is no image
-    image: "/public/work3.png", // screenshot, see step 2
+    image: "/work3.png", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
   {
