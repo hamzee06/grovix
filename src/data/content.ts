@@ -52,40 +52,50 @@ export const processSteps = [
 
 /**
  * PORTFOLIO — add a project by appending an object here (see the Project type).
- * The entries below are CONCEPT projects (illustrative demonstrations, not client work)
- * and are labelled as such on the site. Switch `kind` to 'client' only for real work.
+ * Entries with kind: "client" are real work. Entries with kind: "concept" are labelled as
+ * illustrative concepts on the site. Omit `image` to show a generated mockup instead.
  */
 export const projects: Project[] = [
+  {
+    id: "Oms", // unique, no spaces
+    name: "Oms", // project name
+    industry: "Accounting & Professional Services",
+    services: ["Website Development"],
+    description: "A web platform built for BNW Chartered Accountants, giving the firm a professional online presence for its clients.",
+    kind: "client", // 'client' removes the "Concept project" badge
+    mockup: "agency",
+    url: "https://oms.bnwaccountants.co.uk/", // optional live link
+  },
   {
     id: "MZCleaners", // unique, no spaces
     name: "MZ Cleaners", // project name
     industry: "Cleaning Services", // industry or sector
     services: ["SEO", "Meta Ads"],
-    description: "One or two sentences about what you built and for whom.",
+    description: "Search and paid-social marketing for a Manchester residential and commercial cleaning company, helping its services and local areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
-    mockup: "store", // only used if there is no image
+    mockup: "local",
     image: "/mzcleaners.png", // screenshot, see step 2
     url: "https://mzcleaners.co.uk/", // optional live link
   },
   {
     id: "MZWorks", // unique, no spaces
     name: "MZ Works", // project name
-    industry: "Cleaning Services", // industry or sector
+    industry: "Property Maintenance & Trades",
     services: ["SEO", "Meta Ads"],
-    description: "One or two sentences about what you built and for whom.",
+    description: "Search and paid-social marketing for a Manchester multi-trade property maintenance contractor, helping its trade services and coverage areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
-    mockup: "store", // only used if there is no image
+    mockup: "local",
     image: "/mzworks.png", // screenshot, see step 2
     url: "https://www.mzworks.co.uk/", // optional live link
   },
   {
     id: "TheTrinketBloom", // unique, no spaces
     name: "The Trinket Bloom", // project name
-    industry: "E-commerece", // industry or sector
+    industry: "E-commerce",
     services: ["SEO", "Website Development"],
-    description: "One or two sentences about what you built and for whom.",
+    description: "An online store for handmade resin jewellery, designed to present the products clearly and be found through search.",
     kind: "client", // 'client' removes the "Concept project" badge
-    mockup: "store", // only used if there is no image
+    mockup: "store",
     image: "/work3.png", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
@@ -104,20 +114,22 @@ export const projects: Project[] = [
 /** FOUNDERS — placeholders. Replace with real names, roles, bios, photos (/public/team/*.jpg) and LinkedIn URLs. */
 export const founders: Founder[] = [
   {
-    name: "Muhammad Hamza Rafi",
-    linkedin: "",
-    github: "",
+    name: "MUHAMMAD HAMZA RAFI",
+    github: "https://github.com/hamzee06/",
+    linkedin: "https://www.linkedin.com/in/hamzaarafii/",
     image: "/team/hamza.jpg",
   },
   {
-    name: "Founder Name",
-    linkedin: "",
-    github: "",
+    name: "SAMEER ALI",
+    github: "https://github.com/SameerAli321",
+    linkedin: "https://www.linkedin.com/in/sameer-ali-859705285/",
+    image: "/team/placeholder.jpg"
   },
   {
-    name: "Founder Name",
-    linkedin: "",
-    github: "",
+    name: "SAMEER AHMED",
+    github: "https://github.com/sameer-ahmed123/",
+    linkedin: "https://www.linkedin.com/in/sameer-ahmed-b5253a286/",
+    image: "/team/placeholder.jpg"
   },
 ];
 
