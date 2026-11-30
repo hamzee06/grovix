@@ -89,6 +89,18 @@ export const projects: Project[] = [
     url: "https://www.mzworks.co.uk/", // optional live link
   },
   {
+    id: "oxyphi",
+    name: "OxyPhi",
+    industry: "Technology & Digital Services",
+    services: ["Website Development"],
+    description:
+      "A website for OxyPhi, a New York-based company offering digital marketing, website development and blockchain development services.",
+    kind: "client",
+    mockup: "agency",
+    image: "/oxyphi.png", // screenshot, see step 2
+    url: "https://oxyphi.com/", // optional live link
+  },
+  {
     id: "TheTrinketBloom", // unique, no spaces
     name: "The Trinket Bloom", // project name
     industry: "E-commerce",
@@ -99,16 +111,7 @@ export const projects: Project[] = [
     image: "/work3.png", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
-  {
-    id: "concept-agency",
-    name: "Consultancy Presence",
-    industry: "Professional Services",
-    services: ["Digital Strategy", "Website", "Business Development"],
-    description:
-      "An illustrative brand and website concept for a consultancy that wants to look established and attract qualified enquiries.",
-    kind: "concept",
-    mockup: "agency",
-  },
+  
 ];
 
 /** FOUNDERS — placeholders. Replace with real names, roles, bios, photos (/public/team/*.jpg) and LinkedIn URLs. */
