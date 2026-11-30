@@ -1,0 +1,58 @@
+import { Logo } from '@/components/common/Logo'
+import { ContactRow, getContactItems } from '@/components/common/ContactLinks'
+import { nav } from '@/data/site'
+import { scrollToId } from '@/utils/scroll'
+
+const footerServices = ['Web Development', 'SEO', 'Social Media Marketing', 'Meta Ads', 'Business Development']
+
+export function Footer() {
+  const items = getContactItems()
+  const go = (e: React.MouseEvent, href: string) => { e.preventDefault(); scrollToId(href.slice(1)) }
+  const linkCls = 'text-sm text-muted transition-colors hover:text-accent'
+
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Logo className="text-4xl" />
+          <p className="mt-4 font-display text-lg text-accent">Built for Growth.</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            We help businesses grow through technology, creativity, and digital strategy.
+          </p>
+        </div>
+
+        <nav aria-label="Footer quick links" className="md:col-span-2">
+          <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-white">Quick Links</h3>
+          <ul className="space-y-3">
+            {nav.map((n) => (
+              <li key={n.href}><a href={n.href} onClick={(e) => go(e, n.href)} className={linkCls}>{n.label.replace('Our Work', 'Our Work').replace('About Us', 'About')}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-2">
+          <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-white">Services</h3>
+          <ul className="space-y-3">
+            {footerServices.map((s) => (
+              <li key={s}><a href="#services" onClick={(e) => go(e, '#services')} className={linkCls}>{s}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-white">Contact</h3>
+          <ul className="space-y-3">
+            {items.map((i) => (<li key={i.label}><ContactRow item={i} /></li>))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="container-x flex flex-col items-start justify-between gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} GROVIX. All rights reserved.</p>
+          <p>Built for Growth.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
