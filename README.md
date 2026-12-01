@@ -49,3 +49,13 @@ Add Firebase Auth + an `admin` custom claim, then relax `read, update` on `conta
 ## Known to-dos
 - Replace `public/og-image.svg` with a 1200×630 **PNG** (most social platforms ignore SVG) and update the `og:image` URL.
 - Fill founders, contact details, social URLs; add real projects/testimonials when available.
+
+## SEO
+
+Every route is prerendered at build time into its own HTML file with unique metadata, JSON-LD, a sitemap and `robots.txt`.
+
+- Edit page titles, descriptions and schema in `src/seo/pages.ts` and the service copy in `src/data/serviceDetails.ts`.
+- Add a service: add an entry to `serviceDetails.ts` (it is added to the sitemap and prerender automatically), then link it from `services.ts`.
+- Canonical URLs use `VITE_SITE_URL`, falling back to Vercel's production URL. Set it to your real domain once connected.
+- Optional: `VITE_GA_MEASUREMENT_ID` (GA4) and `VITE_GSC_VERIFICATION` (Search Console tag).
+- Full strategy, keyword map, blog plan and Search Console steps: [docs/SEO-STRATEGY.md](docs/SEO-STRATEGY.md).

@@ -80,9 +80,9 @@ export function Navbar() {
                     <motion.div
                       id="services-menu"
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }}
-                      className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4"
+                      className="absolute left-1/2 top-full z-50 -ml-[260px] w-[520px] pt-4 lg:-ml-[430px] lg:w-[860px]"
                     >
-                      <div className="grid w-[680px] grid-cols-3 gap-6 border border-line bg-bg/95 p-6 shadow-2xl shadow-black/60 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 border border-line bg-bg/95 p-6 shadow-2xl shadow-black/60 backdrop-blur-xl">
                         {serviceGroups.map((g) => (
                           <div key={g.title}>
                             <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-accent">{g.title}</p>
@@ -95,7 +95,7 @@ export function Navbar() {
                             </ul>
                           </div>
                         ))}
-                        <a href="#services" onClick={(e) => { setSvc(false); go(e, '#services') }} className="col-span-3 border-t border-line pt-4 text-sm text-white transition-colors hover:text-accent">
+                        <a href="#services" onClick={(e) => { setSvc(false); go(e, '#services') }} className="col-span-2 border-t lg:col-span-4 border-line pt-4 text-sm text-white transition-colors hover:text-accent">
                           View all services &rarr;
                         </a>
                       </div>

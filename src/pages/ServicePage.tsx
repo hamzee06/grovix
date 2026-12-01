@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { MobileCta } from '@/components/common/MobileCta'
 import { Reveal } from '@/components/common/Reveal'
 import { Button } from '@/components/ui/Button'
 import { Mockup } from '@/components/ui/ProjectMockup'
@@ -12,23 +13,9 @@ import { goToSection, scrollToId } from '@/utils/scroll'
 
 const Contact = lazy(() => import('@/components/sections/Contact').then((m) => ({ default: m.Contact })))
 
-const DEFAULT_TITLE = 'GROVIX | Digital Growth, Web Development & Marketing Agency'
-
 export default function ServicePage({ detail }: { detail: ServiceDetail }) {
-  // Per-page SEO: title + description (restored when leaving)
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    const prevDesc = meta?.getAttribute('content') ?? ''
-    document.title = `${detail.title} | GROVIX`
-    meta?.setAttribute('content', detail.metaDescription)
-    return () => {
-      document.title = DEFAULT_TITLE
-      meta?.setAttribute('content', prevDesc)
-    }
-  }, [detail])
-
   const related = detail.relatedProjectIds.map((id) => projects.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p)
-  const others = serviceDetails.filter((s) => s.slug !== detail.slug)
+  const others = detail.related.map((slug) => serviceDetails.find((s) => s.slug === slug)).filter((x): x is ServiceDetail => !!x)
 
   return (
     <>
@@ -75,8 +62,23 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
           </div>
         </section>
 
+        {/* Problems we solve */}
+        <section aria-labelledby="prob-title" className="section-y">
+          <div className="container-x">
+            <Reveal><h2 id="prob-title" className="h-display text-3xl sm:text-4xl md:text-5xl">Problems we <span className="text-accent">solve.</span></h2></Reveal>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+              {detail.problems.map((pr, i) => (
+                <Reveal key={pr} as="li" delay={(i % 2) * 0.06} className="flex gap-4 border border-line bg-surface/40 p-6">
+                  <span className="font-display text-sm text-accent" aria-hidden="true">0{i + 1}</span>
+                  <span className="text-sm leading-relaxed text-white md:text-base">{pr}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* What you get */}
-        <section aria-labelledby="inc-title" className="section-y">
+        <section aria-labelledby="inc-title" className="border-y border-line bg-surface/40 py-16 md:py-24">
           <div className="container-x">
             <Reveal><h2 id="inc-title" className="h-display text-3xl sm:text-4xl md:text-5xl">What&apos;s <span className="text-accent">included.</span></h2></Reveal>
             <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -92,7 +94,7 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
         </section>
 
         {/* Approach */}
-        <section aria-labelledby="app-title" className="border-y border-line bg-surface/40 py-16 md:py-24">
+        <section aria-labelledby="app-title" className="section-y">
           <div className="container-x">
             <Reveal><h2 id="app-title" className="h-display text-3xl sm:text-4xl md:text-5xl">How we <span className="text-accent">work.</span></h2></Reveal>
             <ol className="mt-12 grid gap-6 md:grid-cols-4">
@@ -106,6 +108,38 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
             </ol>
           </div>
         </section>
+
+        {/* Benefits and use cases */}
+        {(detail.benefits || detail.useCases) && (
+          <section aria-labelledby="ben-title" className="border-y border-line bg-surface/40 py-16 md:py-24">
+            <div className="container-x grid gap-14 lg:grid-cols-2">
+              {detail.benefits && (
+                <Reveal>
+                  <h2 id="ben-title" className="h-display text-3xl sm:text-4xl">Benefits you can <span className="text-accent">expect.</span></h2>
+                  <ul className="mt-8 space-y-4">
+                    {detail.benefits.map((b) => (
+                      <li key={b} className="flex gap-3 text-base leading-relaxed text-white"><Check size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />{b}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 text-xs text-muted">We describe what good work looks like. We don&apos;t promise rankings, sales or specific figures, because those depend on factors beyond any agency&apos;s control.</p>
+                </Reveal>
+              )}
+              {detail.useCases && (
+                <Reveal delay={0.1}>
+                  <h2 className="h-display text-3xl sm:text-4xl">Common <span className="text-accent">use cases.</span></h2>
+                  <ul className="mt-8 space-y-5">
+                    {detail.useCases.map((u) => (
+                      <li key={u.title} className="border-l-2 border-accent/60 pl-5">
+                        <h3 className="font-display text-lg font-semibold">{u.title}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{u.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Related work */}
         <section id="related" aria-labelledby="rel-title" className="section-y">
@@ -140,8 +174,23 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section aria-labelledby="sfaq-title" className="border-y border-line bg-surface/40 py-16 md:py-24">
+          <div className="container-x grid gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-4"><h2 id="sfaq-title" className="h-display text-3xl sm:text-4xl">Frequently asked <span className="text-accent">questions.</span></h2></Reveal>
+            <div className="lg:col-span-8">
+              {detail.faqs.map((f) => (
+                <div key={f.q} className="border-t border-line py-6 last:border-b">
+                  <h3 className="font-display text-lg font-medium md:text-xl">{f.q}</h3>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CTA band */}
-        <section aria-label="Start a project" className="border-y border-line bg-surface/40 py-16 md:py-20">
+        <section aria-label="Start a project" className="py-16 md:py-20">
           <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
               <h2 className="h-display text-3xl sm:text-4xl md:text-5xl">Ready to <span className="text-accent">build?</span></h2>
@@ -151,17 +200,21 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
           </div>
         </section>
 
-        {/* Other services */}
-        <section aria-labelledby="more-title" className="section-y">
+        {/* Related services (internal links) */}
+        <section aria-labelledby="more-title" className="border-y border-line bg-surface/40 py-16 md:py-20">
           <div className="container-x">
-            <h2 id="more-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">Explore other services</h2>
-            <ul className="mt-6 flex flex-wrap gap-3">
+            <h2 id="more-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent">Related services</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {others.map((s) => (
                 <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className="block border border-line px-4 py-2.5 text-sm text-muted transition-colors hover:border-accent hover:text-white">{s.title}</Link>
+                  <Link to={`/services/${s.slug}`} className="group block h-full border border-line p-6 transition-colors hover:border-accent">
+                    <span className="flex items-center justify-between gap-3 font-display text-lg font-semibold">{s.title}<ArrowUpRight size={18} className="shrink-0 text-accent" aria-hidden="true" /></span>
+                    <span className="mt-2 block text-sm leading-relaxed text-muted">{s.tagline}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
+            <p className="mt-8 text-sm text-muted">Not sure which service fits? <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact') }} className="text-accent hover:underline">Tell us about your goals</a> or see <Link to="/" className="text-accent hover:underline">all GROVIX services</Link>.</p>
           </div>
         </section>
 
@@ -170,6 +223,7 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
         </Suspense>
       </main>
       <Footer />
+      <MobileCta />
     </>
   )
 }

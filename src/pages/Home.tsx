@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { MobileCta } from '@/components/common/MobileCta'
 import { Hero } from '@/components/sections/Hero'
 import { ValueStrip } from '@/components/sections/ValueStrip'
 import { Services } from '@/components/sections/Services'
@@ -41,6 +42,7 @@ export default function Home() {
         </Suspense>
       </main>
       <Footer />
+      <MobileCta />
     </>
   )
 }

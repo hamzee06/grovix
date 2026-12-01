@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description: "Search and paid-social marketing for a Manchester residential and commercial cleaning company, helping its services and local areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
-    image: "/mzcleaners.png", // screenshot, see step 2
+    image: "/mzcleaners.webp", // screenshot, see step 2
     url: "https://mzcleaners.co.uk/", // optional live link
   },
   {
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     description: "Search and paid-social marketing for a Manchester multi-trade property maintenance contractor, helping its trade services and coverage areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
-    image: "/mzworks.png", // screenshot, see step 2
+    image: "/mzworks.webp", // screenshot, see step 2
     url: "https://www.mzworks.co.uk/", // optional live link
   },
   {
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "A website for OxyPhi, a New York-based company offering digital marketing, website development and blockchain development services.",
     kind: "client",
     mockup: "agency",
-    image: "/oxyphi.png", // screenshot, see step 2
+    image: "/oxyphi.webp", // screenshot, see step 2
     url: "https://oxyphi.com/", // optional live link
   },
   {
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     description: "An online store for handmade resin jewellery, designed to present the products clearly and be found through search.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "store",
-    image: "/work3.png", // screenshot, see step 2
+    image: "/work3.webp", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
   
@@ -142,7 +142,7 @@ export const testimonials: Testimonial[] = [];
 export const faqs: Faq[] = [
   {
     q: "What services does GROVIX offer?",
-    a: "We offer website design and development, SEO, social media marketing, Meta Ads (Facebook and Instagram advertising), business development, and digital strategy and consulting — so one team can support your whole digital presence.",
+    a: "We offer website design and development, SEO, social media marketing, Meta Ads (Facebook and Instagram advertising), business development, AI automation and n8n workflow automation, and digital strategy and consulting — so one team can support your whole digital presence.",
   },
   {
     q: "How does your project process work?",
@@ -169,8 +169,12 @@ export const faqs: Faq[] = [
     a: "Yes. We plan, launch, manage and optimize Meta Ads campaigns across Facebook and Instagram, including lead generation and retargeting. Results depend on many factors, so we focus on testing, measuring and improving over time.",
   },
   {
+    q: "What is AI automation and n8n workflow automation?",
+    a: "It means connecting the tools your business already uses so routine work, such as capturing inquiries, sending follow-ups and building reports, happens automatically. n8n is a workflow automation platform we use to build these workflows. A person stays in control of anything important.",
+  },
+  {
     q: "Do you work with international clients?",
-    a: "Yes. We work with businesses locally and internationally, and collaborate remotely using clear communication and agreed working hours for calls and updates.",
+    a: "Yes. We work with businesses in Pakistan and internationally, and collaborate remotely using clear communication and agreed working hours for calls and updates.",
   },
   {
     q: "How can we get started?",
@@ -184,6 +188,7 @@ export const serviceOptions = [
   "Social Media Marketing",
   "Meta Ads",
   "Business Development",
+  "AI Automation",
   "Digital Strategy",
   "Multiple Services",
   "Other",

@@ -8,7 +8,9 @@ const footerServices = [
   { label: 'Web Development', slug: 'custom-website-development' },
   { label: 'SEO', slug: 'seo' },
   { label: 'Social Media Marketing', slug: 'social-media-marketing' },
-  { label: 'Meta Ads', slug: 'paid-social' },
+  { label: 'Meta Ads Management', slug: 'meta-ads-management' },
+  { label: 'AI Automation', slug: 'ai-automation' },
+  { label: 'n8n Workflow Automation', slug: 'n8n-workflow-automation' },
   { label: 'Business Development', slug: 'lead-generation-prospecting' },
 ]
 
@@ -18,7 +20,7 @@ export function Footer() {
   const linkCls = 'text-sm text-muted transition-colors hover:text-accent'
 
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-line bg-surface pb-16 md:pb-0">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo className="text-4xl" />

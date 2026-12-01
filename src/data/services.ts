@@ -31,7 +31,7 @@ export const services: Service[] = [
     description: 'Reach the right audience and turn advertising budgets into meaningful business opportunities.',
     capabilities: ['Facebook Advertising', 'Instagram Advertising', 'Lead Generation', 'Retargeting', 'Campaign Management', 'Performance Optimization'],
     inquiryValue: 'Meta Ads',
-    slug: 'paid-social',
+    slug: 'meta-ads-management',
   },
   {
     key: 'bizdev',
@@ -40,6 +40,14 @@ export const services: Service[] = [
     capabilities: ['Business Growth Strategies', 'Lead Generation', 'Sales Funnel Optimization', 'Market Research', 'Competitor Analysis', 'Business Expansion Strategies'],
     inquiryValue: 'Business Development',
     slug: 'lead-generation-prospecting',
+  },
+  {
+    key: 'automation',
+    title: 'AI Automation & n8n Workflows',
+    description: 'Automate repetitive work and connect your tools so inquiries, follow-ups and reports run on their own.',
+    capabilities: ['Workflow Automation', 'n8n Workflows', 'AI-assisted Replies', 'Lead & Inquiry Handling', 'Tool Integrations', 'Automated Reporting'],
+    inquiryValue: 'AI Automation',
+    slug: 'ai-automation',
   },
   {
     key: 'strategy',
@@ -69,7 +77,7 @@ export const serviceGroups: ServiceGroup[] = [
     items: [
       { label: 'Search Engine Optimization (SEO)', inquiryValue: 'SEO', slug: 'seo' },
       { label: 'Social Media Marketing (SMM)', inquiryValue: 'Social Media Marketing', slug: 'social-media-marketing' },
-      { label: 'Paid Social', inquiryValue: 'Meta Ads', slug: 'paid-social' },
+      { label: 'Meta Ads Management', inquiryValue: 'Meta Ads', slug: 'meta-ads-management' },
       { label: 'Performance Marketing', inquiryValue: 'Meta Ads', slug: 'performance-marketing' },
     ],
   },
@@ -79,6 +87,14 @@ export const serviceGroups: ServiceGroup[] = [
     items: [
       { label: 'Lead Generation & Prospecting', inquiryValue: 'Business Development', slug: 'lead-generation-prospecting' },
       { label: 'B2B Partnerships & Alliances', inquiryValue: 'Business Development', slug: 'b2b-partnerships-alliances' },
+    ],
+  },
+  {
+    title: 'AI & Automation',
+    blurb: 'Save time by automating routine work.',
+    items: [
+      { label: 'AI Automation & Workflow Integration', inquiryValue: 'AI Automation', slug: 'ai-automation' },
+      { label: 'n8n Workflow Automation', inquiryValue: 'AI Automation', slug: 'n8n-workflow-automation' },
     ],
   },
 ]

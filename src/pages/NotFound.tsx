@@ -1,11 +1,6 @@
-import { useEffect } from 'react'
 import { Link } from '@/lib/router'
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = 'Page not found | GROVIX'
-    return () => { document.title = 'GROVIX | Digital Growth, Web Development & Marketing Agency' }
-  }, [])
   return (
     <main className="grid min-h-screen place-items-center px-5 text-center">
       <div>

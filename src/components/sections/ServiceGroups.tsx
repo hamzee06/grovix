@@ -9,7 +9,7 @@ export function ServiceGroups() {
   const [open, setOpen] = useState<number | null>(null)
   const uid = useId()
   return (
-    <div className="mt-4 grid items-start gap-4 md:grid-cols-3">
+    <div className="mt-4 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-4">
       {serviceGroups.map((g, i) => {
         const isOpen = open === i
         return (

@@ -28,7 +28,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease }} className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            From high-performing websites to result-driven marketing strategies, we help businesses establish their digital presence, attract customers, and scale with confidence.
+            GROVIX is a digital growth agency. We build high-performing websites and run SEO, social media, Meta Ads and AI automation, so businesses can establish their digital presence, attract customers and scale with confidence.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease }} className="mt-10 flex flex-col gap-3 sm:flex-row">

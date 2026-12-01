@@ -6,6 +6,7 @@ import { Reveal } from '@/components/common/Reveal'
 import { ContactRow, getContactItems } from '@/components/common/ContactLinks'
 import { budgetOptions, serviceOptions } from '@/data/content'
 import { site } from '@/data/site'
+import { trackLead } from '@/lib/analytics'
 import { InquiryError, submitInquiry } from '@/services/inquiries'
 import { validateInquiry, type FieldErrors } from '@/utils/validation'
 import type { InquiryInput } from '@/types'
@@ -55,6 +56,7 @@ export function Contact({ defaultService = '' }: { defaultService?: string }) {
     setStatus('loading')
     try {
       await submitInquiry(form, { honeypot, startedAt: startedAt.current })
+      trackLead(form.selectedServices)
       setStatus('success'); setForm(empty)
     } catch (err) {
       setStatus('error')
