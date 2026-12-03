@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import Home from '@/pages/Home'
 import { usePathname } from '@/lib/router'
+import { serviceSlugFromPath } from '@/lib/routePath'
 import { serviceBySlug } from '@/data/serviceDetails'
 
 const ServicePage = lazy(() => import('@/pages/ServicePage'))
@@ -10,8 +11,8 @@ export default function App() {
   const path = usePathname()
   if (path === '/') return <Home />
 
-  const m = path.match(/^\/services\/([^/]+)$/)
-  const detail = m ? serviceBySlug(m[1]) : undefined
+  const slug = serviceSlugFromPath(path)
+  const detail = slug ? serviceBySlug(slug) : undefined
 
   return (
     <Suspense fallback={<div className="min-h-screen" />}>

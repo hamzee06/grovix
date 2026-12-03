@@ -5,6 +5,7 @@ import { goToSection } from '@/utils/scroll'
 import { Link } from '@/lib/router'
 
 const footerServices = [
+  { label: 'AI Website Audit', slug: 'ai-generated-website-audit-fix-deployment' },
   { label: 'Web Development', slug: 'custom-website-development' },
   { label: 'SEO', slug: 'seo' },
   { label: 'Social Media Marketing', slug: 'social-media-marketing' },

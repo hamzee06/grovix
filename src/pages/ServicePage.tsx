@@ -9,21 +9,52 @@ import { projects } from '@/data/content'
 import { serviceDetails, type ServiceDetail } from '@/data/serviceDetails'
 import { Link } from '@/lib/router'
 import { goToSection, scrollToId } from '@/utils/scroll'
+import { site } from '@/data/site'
 
 const Contact = lazy(() => import('@/components/sections/Contact').then((m) => ({ default: m.Contact })))
 
 const DEFAULT_TITLE = 'GROVIX | Digital Growth, Web Development & Marketing Agency'
 
 export default function ServicePage({ detail }: { detail: ServiceDetail }) {
-  // Per-page SEO: title + description (restored when leaving)
+  // Keep metadata aligned with the route during client-side navigation.
   useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    const prevDesc = meta?.getAttribute('content') ?? ''
-    document.title = `${detail.title} | GROVIX`
-    meta?.setAttribute('content', detail.metaDescription)
+    const title = `${detail.title} | GROVIX`
+    const url = new URL(window.location.pathname, site.url).href
+    const image = new URL('/og-image.svg', site.url).href
+    const tags: [string, string, string][] = [
+      ['meta[name="description"]', 'content', detail.metaDescription],
+      ['link[rel="canonical"]', 'href', url],
+      ['meta[property="og:title"]', 'content', title],
+      ['meta[property="og:description"]', 'content', detail.metaDescription],
+      ['meta[property="og:url"]', 'content', url],
+      ['meta[property="og:image"]', 'content', image],
+      ['meta[name="twitter:title"]', 'content', title],
+      ['meta[name="twitter:description"]', 'content', detail.metaDescription],
+      ['meta[name="twitter:image"]', 'content', image],
+    ]
+    const elements = tags.map(([selector]) => document.querySelector(selector))
+    const previous = elements.map((element, index) => element?.getAttribute(tags[index][1]) ?? null)
+    const schema = document.querySelector('script[type="application/ld+json"]')
+    const previousSchema = schema?.textContent ?? null
+
+    document.title = title
+    elements.forEach((element, index) => element?.setAttribute(tags[index][1], tags[index][2]))
+    if (schema) {
+      const structuredData = JSON.parse(schema.textContent || '{}')
+      structuredData.url = url
+      structuredData.serviceType = [detail.title]
+      schema.textContent = JSON.stringify(structuredData)
+    }
+
     return () => {
       document.title = DEFAULT_TITLE
-      meta?.setAttribute('content', prevDesc)
+      elements.forEach((element, index) => {
+        const attribute = tags[index][1]
+        const value = previous[index]
+        if (value === null) element?.removeAttribute(attribute)
+        else element?.setAttribute(attribute, value)
+      })
+      if (schema && previousSchema !== null) schema.textContent = previousSchema
     }
   }, [detail])
 

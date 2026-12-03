@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description: "Search and paid-social marketing for a Manchester residential and commercial cleaning company, helping its services and local areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
-    image: "/mzcleaners.png", // screenshot, see step 2
+    image: "/mzcleaners.jpg", // screenshot, see step 2
     url: "https://mzcleaners.co.uk/", // optional live link
   },
   {
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     description: "Search and paid-social marketing for a Manchester multi-trade property maintenance contractor, helping its trade services and coverage areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
-    image: "/mzworks.png", // screenshot, see step 2
+    image: "/mzworks.jpg", // screenshot, see step 2
     url: "https://www.mzworks.co.uk/", // optional live link
   },
   {
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "A website for OxyPhi, a New York-based company offering digital marketing, website development and blockchain development services.",
     kind: "client",
     mockup: "agency",
-    image: "/oxyphi.png", // screenshot, see step 2
+    image: "/oxyphi.jpg", // screenshot, see step 2
     url: "https://oxyphi.com/", // optional live link
   },
   {
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     description: "An online store for handmade resin jewellery, designed to present the products clearly and be found through search.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "store",
-    image: "/work3.png", // screenshot, see step 2
+    image: "/work3.jpg", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
   
@@ -179,6 +179,7 @@ export const faqs: Faq[] = [
 ];
 
 export const serviceOptions = [
+  "AI Website Audit",
   "Website Development",
   "SEO",
   "Social Media Marketing",
@@ -192,9 +193,9 @@ export const serviceOptions = [
 /** Editable budget ranges (currency-neutral — change labels freely). */
 export const budgetOptions = [
   "Less than 1,000",
-  "1,000 – 3,000",
-  "3,000 – 7,500",
-  "7,500 – 15,000",
+  "1,000 - 3,000",
+  "3,000 - 7,500",
+  "7,500 - 15,000",
   "15,000+",
   "Not sure yet",
 ];

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
@@ -10,14 +10,54 @@ import type { Project } from '@/types'
 
 export function Work() {
   const [sel, setSel] = useState<Project | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const returnFocusRef = useRef<HTMLElement | null>(null)
+  const previousOverflowRef = useRef('')
 
   useEffect(() => {
     if (!sel) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSel(null)
+    previousOverflowRef.current = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSel(null)
+        return
+      }
+      if (e.key !== 'Tab') return
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )
+      if (!focusable?.length) {
+        e.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
     window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
+    return () => {
+      document.body.style.overflow = previousOverflowRef.current
+      window.removeEventListener('keydown', onKey)
+    }
   }, [sel])
+
+  const closeDialog = () => {
+    setSel(null)
+  }
 
   return (
     <section id="work" aria-labelledby="work-title" className="section-y">
@@ -47,7 +87,7 @@ export function Work() {
                   {p.url ? (
                     <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent">View Project <ArrowUpRight size={16} aria-hidden="true" /></a>
                   ) : (
-                    <button type="button" onClick={() => setSel(p)} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent">View Project <ArrowUpRight size={16} aria-hidden="true" /></button>
+                    <button type="button" onClick={(e) => { returnFocusRef.current = e.currentTarget; setSel(p) }} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent">View Project <ArrowUpRight size={16} aria-hidden="true" /></button>
                   )}
                 </div>
               </div>
@@ -56,11 +96,11 @@ export function Work() {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => returnFocusRef.current?.focus()}>
         {sel && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setSel(null)}>
-            <motion.div role="dialog" aria-modal="true" aria-label={sel.name} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto border border-line bg-surface">
-              <button type="button" aria-label="Close" onClick={() => setSel(null)} className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center bg-bg/80 text-white hover:text-accent"><X size={18} /></button>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={closeDialog}>
+            <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-label={sel.name} tabIndex={-1} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto border border-line bg-surface">
+              <button ref={closeRef} type="button" aria-label="Close" onClick={closeDialog} className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center bg-bg/80 text-white hover:text-accent"><X size={18} /></button>
               <div className="aspect-[16/10] border-b border-line"><Mockup p={sel} /></div>
               <div className="p-6 md:p-8">
                 {sel.kind === 'concept' && <p className="mb-3 text-xs font-medium uppercase tracking-widest text-accent">Concept project — not a real client</p>}
@@ -68,7 +108,7 @@ export function Work() {
                 <p className="mt-1 text-sm text-muted">{sel.industry}</p>
                 <p className="mt-4 leading-relaxed text-muted">{sel.description}</p>
                 <p className="mt-4 text-sm text-muted">Services: {sel.services.join(' · ')}</p>
-                <button type="button" onClick={() => { setSel(null); setTimeout(() => scrollToId('contact'), 50) }} className="mt-6 bg-accent px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-bg hover:bg-white">Start a similar project</button>
+                <button type="button" onClick={() => { closeDialog(); setTimeout(() => scrollToId('contact'), 50) }} className="mt-6 bg-accent px-5 py-3 font-display text-sm font-semibold uppercase tracking-wider text-bg hover:bg-white">Start a similar project</button>
               </div>
             </motion.div>
           </motion.div>

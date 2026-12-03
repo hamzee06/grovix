@@ -27,6 +27,29 @@ const approach4 = (a: string, b: string, c: string, d: string) => [
 
 export const serviceDetails: ServiceDetail[] = [
   {
+    slug: 'ai-generated-website-audit-fix-deployment',
+    title: 'AI Website Audit, Fix & Deployment',
+    category: 'Website Recovery',
+    inquiryValue: 'AI Website Audit',
+    tagline: 'Turn an AI-built prototype into a secure, reliable website that is ready for real customers.',
+    metaDescription: 'Audit, fix and deploy AI-generated websites. GROVIX resolves bugs, security risks, responsiveness issues and deployment errors.',
+    overview: [
+      'Built your site with Lovable, Bolt, v0, Cursor, Replit or ChatGPT, but it is still breaking, leaking configuration or failing to launch? You do not need to start over.',
+      'We inspect the code, repair the weak points and take your AI prototype through to a stable production launch. You get direct answers, practical fixes and a maintainable website without needing to understand every technical detail.',
+    ],
+    fit: ['Founders stuck after building a first version with AI', 'Teams facing broken layouts, forms, APIs or database connections', 'Businesses preparing an AI prototype for a public launch'],
+    includes: [
+      { title: 'Code & security audit', text: 'We find exposed keys, broken responsiveness, fragile code, security gaps and performance bottlenecks.' },
+      { title: 'Bug fixing & refactoring', text: 'We resolve UI glitches, form and API failures, database issues and mobile problems while cleaning up unnecessary complexity.' },
+      { title: 'Production deployment', text: 'We configure Vercel, Netlify, Render or another host, domains, SSL and environment variables for a dependable launch.' },
+      { title: 'Scalability handover', text: 'We leave cleaner, maintainable code and a clear handover so future updates are less likely to break the site.' },
+      { title: 'Release testing', text: 'We test critical journeys and screen sizes before handoff, with known issues made explicit.' },
+      { title: 'Post-launch clarity', text: 'You receive a plain-English summary of what changed, what was deployed and what to update next.' },
+    ],
+    approach: approach4('We review your prototype, launch goals and the failures blocking progress.', 'We prioritize fixes by risk and impact and agree the delivery scope.', 'We repair, test and deploy the approved changes.', 'We hand over the production setup and document the next sensible improvements.'),
+    relatedProjectIds: [],
+  },
+  {
     slug: 'custom-website-development',
     title: 'Custom Website Development',
     category: 'Website Development',
