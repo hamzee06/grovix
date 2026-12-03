@@ -43,6 +43,49 @@ const approach4 = (a: string, b: string, c: string, d: string) => [
 
 export const serviceDetails: ServiceDetail[] = [
   {
+    slug: 'ai-generated-website-audit-fix-deployment',
+    title: 'AI Website Audit, Fix & Deployment',
+    seoTitle: 'AI Website Audit, Fix & Deployment Services',
+    category: 'Website Recovery',
+    inquiryValue: 'AI Website Audit',
+    tagline: 'Turn an AI-built prototype into a secure, reliable website that is ready for real customers.',
+    metaDescription: 'Audit, fix and deploy AI-built websites: we resolve bugs, security risks, mobile issues and deployment errors in sites made with Lovable, Bolt or v0.',
+    overview: [
+      'Built your site with Lovable, Bolt, v0, Cursor, Replit or ChatGPT, but it is still breaking, leaking configuration or failing to launch? You do not need to start over.',
+      'We inspect the code, repair the weak points and take your AI prototype through to a stable production launch. You get direct answers, practical fixes and a maintainable website without needing to understand every technical detail.',
+    ],
+    problems: [
+      'The prototype works on your screen but breaks on phones or other browsers.',
+      'Forms, logins, APIs or the database connection fail, and the AI keeps making it worse.',
+      'You are not sure whether API keys or other secrets are exposed in the code.',
+      'Deployment fails, or the live site behaves differently from the preview.',
+    ],
+    fit: ['Founders stuck after building a first version with AI', 'Teams facing broken layouts, forms, APIs or database connections', 'Businesses preparing an AI prototype for a public launch'],
+    includes: [
+      { title: 'Code & security audit', text: 'We find exposed keys, broken responsiveness, fragile code, security gaps and performance bottlenecks.' },
+      { title: 'Bug fixing & refactoring', text: 'We resolve UI glitches, form and API failures, database issues and mobile problems while cleaning up unnecessary complexity.' },
+      { title: 'Production deployment', text: 'We configure Vercel, Netlify, Render or another host, domains, SSL and environment variables for a dependable launch.' },
+      { title: 'Scalability handover', text: 'We leave cleaner, maintainable code and a clear handover so future updates are less likely to break the site.' },
+      { title: 'Release testing', text: 'We test critical journeys and screen sizes before handoff, with known issues made explicit.' },
+      { title: 'Post-launch clarity', text: 'You receive a plain-English summary of what changed, what was deployed and what to update next.' },
+    ],
+    approach: approach4('We review your prototype, launch goals and the failures blocking progress.', 'We prioritize fixes by risk and impact and agree the delivery scope.', 'We repair, test and deploy the approved changes.', 'We hand over the production setup and document the next sensible improvements.'),
+    benefits: [
+      'A clear list of what is wrong and what is risky, in plain English',
+      'Fixes prioritised by risk, so the most important problems go first',
+      'A stable launch on hosting you control',
+      'Cleaner code that is easier to change later',
+    ],
+    faqs: [
+      { q: 'Do I need to rebuild my AI-generated website from scratch?', a: 'Usually not. We audit what you have first. Many prototypes can be repaired and launched, and we will tell you honestly if a part is better rewritten.' },
+      { q: 'Which AI tools do you work with?', a: 'We work with code produced by tools such as Lovable, Bolt, v0, Cursor, Replit and ChatGPT. If you can export or share the code, we can review it.' },
+      { q: 'Can you check whether my site is secure?', a: 'We look for common problems such as exposed keys, unsafe configuration and fragile forms or APIs. This is a practical review, not a formal penetration test or a guarantee against all attacks.' },
+      { q: 'Where will my site be hosted?', a: 'Wherever suits you, for example Vercel, Netlify or Render. We set up the domain, SSL and environment variables, and you keep ownership of the accounts.' },
+    ],
+    related: ['custom-website-development', 'seo', 'digital-strategy-consulting'],
+    relatedProjectIds: [],
+  },
+  {
     slug: 'custom-website-development',
     title: 'Custom Website Development',
     seoTitle: 'Custom Website Development Services',

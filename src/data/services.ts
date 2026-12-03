@@ -2,6 +2,14 @@ import type { Service, ServiceGroup } from '@/types'
 
 export const services: Service[] = [
   {
+    key: 'audit',
+    title: 'AI Website Audit, Fix & Deployment',
+    description: 'Built your site with AI but hit broken layouts, security concerns, or deployment errors? We turn your prototype into a reliable, production-ready website.',
+    capabilities: ['Code & Security Audit', 'Bug Fixing & Refactoring', 'Production Deployment', 'Scalable Handover'],
+    inquiryValue: 'AI Website Audit',
+    slug: 'ai-generated-website-audit-fix-deployment',
+  },
+  {
     key: 'web',
     title: 'Website Design & Development',
     description: 'We create beautiful, high-performing websites that turn visitors into customers.',
@@ -65,6 +73,7 @@ export const serviceGroups: ServiceGroup[] = [
     title: 'Website Development',
     blurb: 'From custom builds to ready-to-sell stores.',
     items: [
+      { label: 'AI Website Audit, Fix & Deployment', inquiryValue: 'AI Website Audit', slug: 'ai-generated-website-audit-fix-deployment' },
       { label: 'Custom Website Development', inquiryValue: 'Website Development', slug: 'custom-website-development' },
       { label: 'E-commerce Website Development', inquiryValue: 'Website Development', slug: 'ecommerce-website-development' },
       { label: 'Shopify Store Development', inquiryValue: 'Website Development', slug: 'shopify-store-development' },

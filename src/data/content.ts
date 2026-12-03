@@ -183,6 +183,7 @@ export const faqs: Faq[] = [
 ];
 
 export const serviceOptions = [
+  "AI Website Audit",
   "Website Development",
   "SEO",
   "Social Media Marketing",
@@ -197,9 +198,9 @@ export const serviceOptions = [
 /** Editable budget ranges (currency-neutral — change labels freely). */
 export const budgetOptions = [
   "Less than 1,000",
-  "1,000 – 3,000",
-  "3,000 – 7,500",
-  "7,500 – 15,000",
+  "1,000 - 3,000",
+  "3,000 - 7,500",
+  "7,500 - 15,000",
   "15,000+",
   "Not sure yet",
 ];

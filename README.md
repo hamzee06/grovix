@@ -8,6 +8,8 @@ npm install
 cp .env.example .env.local   # fill in values
 npm run dev
 npm run build                # production build -> dist/
+npm test                     # focused validation and route tests
+npm run smoke                # production build + deployed-route/asset smoke checks
 ```
 
 ## Edit content (no code hunting)
@@ -16,7 +18,7 @@ npm run build                # production build -> dist/
 | Email, WhatsApp, social links, placeholder hints | `.env.local` / `src/data/site.ts` |
 | Services | `src/data/services.ts` |
 | Portfolio projects (append an object), founders, testimonials, FAQ, budget ranges | `src/data/content.ts` |
-| Domain in canonical/OG/sitemap/robots | `index.html`, `public/sitemap.xml`, `public/robots.txt` |
+| Domain in canonical/OG/sitemap/robots | `VITE_SITE_URL` (service metadata, sitemap, and robots are generated at build time) |
 
 Set `showPlaceholderHints: false` in `src/data/site.ts` before launch.
 

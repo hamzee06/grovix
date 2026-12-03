@@ -1,4 +1,4 @@
-export type ServiceKey = 'web' | 'seo' | 'social' | 'ads' | 'bizdev' | 'automation' | 'strategy'
+export type ServiceKey = 'web' | 'seo' | 'social' | 'ads' | 'bizdev' | 'automation' | 'strategy' | 'audit'
 
 export interface Service {
   key: ServiceKey

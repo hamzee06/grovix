@@ -1,29 +1,66 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Briefcase, Compass, Globe, Megaphone, Search, Share2, Workflow } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Compass, Globe, Heart, Megaphone, MessageCircle, Search, Share2, Workflow, Wrench } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
 import { services } from '@/data/services'
 import { ServiceGroups } from './ServiceGroups'
 import { Link } from '@/lib/router'
 import type { ServiceKey } from '@/types'
 
 const icons: Record<ServiceKey, ReactNode> = {
+  audit: <Wrench size={22} />,
   web: <Globe size={22} />, seo: <Search size={22} />, social: <Share2 size={22} />,
   ads: <Megaphone size={22} />, bizdev: <Briefcase size={22} />, automation: <Workflow size={22} />, strategy: <Compass size={22} />,
 }
 
 // Layout variation: bento spans on large screens
 const spans: Record<ServiceKey, string> = {
+  audit: 'lg:col-span-12',
   web: 'lg:col-span-7', seo: 'lg:col-span-5', social: 'lg:col-span-4',
   ads: 'lg:col-span-4', bizdev: 'lg:col-span-4', automation: 'lg:col-span-12', strategy: 'lg:col-span-12',
 }
 
-const wide = (k: ServiceKey) => k === 'strategy' || k === 'automation'
+const wide = (k: ServiceKey) => k === 'strategy' || k === 'automation' || k === 'audit'
 
 function Visual({ k }: { k: ServiceKey }) {
   const base = 'pointer-events-none select-none'
   switch (k) {
+    case 'audit': {
+      const sequence = {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+      }
+      const step = {
+        hidden: { opacity: 0, y: 8, scale: 0.96 },
+        visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+        hover: { y: -3, borderColor: '#A3E635', color: '#fff', transition: { duration: 0.2 } },
+      }
+      const connector = {
+        hidden: { opacity: 0, scaleX: 0 },
+        visible: { opacity: 1, scaleX: 1, transition: { duration: 0.3, ease: 'easeOut' } },
+        hover: { opacity: 1, scaleX: 1.15, transition: { duration: 0.2 } },
+      }
+      return (
+        <motion.div
+          variants={sequence}
+          initial="hidden"
+          whileInView="visible"
+          whileHover="hover"
+          viewport={{ margin: '-40px' }}
+          className={`${base} mt-8 flex flex-wrap items-center gap-2 sm:gap-3`}
+          aria-hidden="true"
+        >
+          {['Audit', 'Fix', 'Deploy', 'Handover'].map((t, i) => (
+            <div key={t} className="flex items-center gap-2 sm:gap-3">
+              <motion.span variants={step} className="border border-line px-3 py-1.5 text-xs text-muted transition-colors group-hover:border-accent/60 group-hover:text-white">{t}</motion.span>
+              {i < 3 && <motion.span variants={connector} className="hidden h-px w-6 origin-left bg-accent sm:block" />}
+            </div>
+          ))}
+        </motion.div>
+      )
+    }
     case 'web':
       return (
         <div className={`${base} mt-8 border border-line bg-bg p-3`} aria-hidden="true">
@@ -42,12 +79,57 @@ function Visual({ k }: { k: ServiceKey }) {
           ))}
         </div>
       )
-    case 'social':
+    case 'social': {
+      const sequence = {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
+        hover: { transition: { staggerChildren: 0.14 } },
+      }
+      const post = {
+        hidden: { opacity: 0, y: 8, scale: 0.96 },
+        visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+        hover: { y: -3, borderColor: '#A3E635', transition: { duration: 0.2 } },
+      }
+      const channels = [
+        { name: 'Instagram', type: 'REEL', Icon: InstagramIcon, engagement: '1.2k' },
+        { name: 'LinkedIn', type: 'POST', Icon: LinkedinIcon, engagement: '860' },
+        { name: 'Facebook', type: 'STORY', Icon: FacebookIcon, engagement: '2.4k' },
+      ]
       return (
-        <div className={`${base} mt-8 grid grid-cols-3 gap-2`} aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className={`aspect-square border border-line ${i === 1 || i === 4 ? 'bg-accent/80' : 'bg-bg'} transition-transform duration-500 group-hover:scale-95`} />)}
-        </div>
+        <motion.div
+          variants={sequence}
+          initial="hidden"
+          whileInView="visible"
+          whileHover="hover"
+          viewport={{ margin: '-40px' }}
+          className="mt-8 grid select-none grid-cols-3 gap-2"
+          aria-hidden="true"
+        >
+          {channels.map(({ name, type, Icon, engagement }, i) => (
+            <motion.div key={name} variants={post} className="border border-line bg-bg p-2">
+              <div className="flex items-center justify-between text-accent">
+                <Icon width={13} height={13} />
+                <span className="h-1 w-4 bg-line" />
+              </div>
+              <div className={`relative mt-2 aspect-square overflow-hidden ${i === 1 ? 'bg-accent/15' : 'bg-surface'}`}>
+                <span className={`absolute left-2 top-2 h-4 w-4 rounded-full ${i === 1 ? 'bg-accent' : 'bg-line'}`} />
+                <span className="absolute bottom-3 left-2 h-1 w-3/5 bg-white/70" />
+                <span className="absolute bottom-1.5 left-2 h-1 w-2/5 bg-line" />
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[8px] uppercase tracking-wider text-muted">
+                <span>{type}</span>
+                <span className="flex items-center gap-1 text-accent"><Heart size={9} />{engagement}</span>
+              </div>
+              <div className="mt-1 flex items-center gap-1 text-muted/70">
+                <MessageCircle size={9} />
+                <span className="h-1 w-5 bg-line" />
+                <span className="h-1 w-3 bg-line" />
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       )
+    }
     case 'ads':
       return (
         <div className={`${base} mt-8 flex items-center gap-1`} aria-hidden="true">
@@ -89,7 +171,7 @@ export function Services() {
         <div className="mt-16 grid gap-4 lg:grid-cols-12">
           {services.map((s, i) => (
             <Reveal key={s.key} delay={(i % 3) * 0.08} className={spans[s.key]} as="article">
-              <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.3 }} className={`card group relative flex h-full flex-col overflow-hidden p-7 transition-colors duration-300 hover:border-accent/50 md:p-8 ${wide(s.key) ? 'lg:flex-row lg:items-center lg:gap-12' : ''}`}>
+              <motion.div id={s.key === 'audit' ? 'ai-site-audit' : undefined} variants={{ hover: { y: -4 } }} whileHover="hover" transition={{ duration: 0.3 }} className={`card group relative flex h-full flex-col overflow-hidden p-7 transition-colors duration-300 hover:border-accent/50 md:p-8 ${wide(s.key) ? 'lg:flex-row lg:items-center lg:gap-12' : ''}`}>
                 <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent/0 blur-3xl transition-colors duration-500 group-hover:bg-accent/15" aria-hidden="true" />
                 <div className={wide(s.key) ? 'lg:w-1/2' : ''}>
                   <div className="mb-6 flex items-center justify-between">
