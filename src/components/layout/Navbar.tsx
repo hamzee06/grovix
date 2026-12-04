@@ -136,7 +136,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'calc(100dvh - 68px)' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden bg-bg md:hidden"
+            className="overflow-x-hidden overflow-y-auto overscroll-contain bg-bg md:hidden"
           >
             <ul className="container-x flex flex-col pt-6">
               {nav.map((n, i) => (

@@ -23,7 +23,6 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
       <main>
         {/* Hero */}
         <section aria-labelledby="svc-title" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
-          <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="container-x relative">
             <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-muted">
               <Link to="/" className="hover:text-accent">Home</Link><span aria-hidden="true">/</span>

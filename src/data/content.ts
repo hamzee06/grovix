@@ -132,7 +132,7 @@ export const founders: Founder[] = [
     name: "SAMEER AHMED",
     github: "https://github.com/sameer-ahmed123/",
     linkedin: "https://www.linkedin.com/in/sameer-ahmed-b5253a286/",
-    image: "/team/placeholder.jpg"
+    image: "/team/sameer.png"
   },
 ];
 

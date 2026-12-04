@@ -8,7 +8,6 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
-      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[800px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[120px]" aria-hidden="true" />
 
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
