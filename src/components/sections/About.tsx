@@ -6,7 +6,7 @@ import { founders } from '@/data/content'
 import { site } from '@/data/site'
 
 const blocks = [
-  { t: 'Our Story', d: 'GROVIX was founded on a simple belief: every business deserves the opportunity to grow in the digital world. By combining technology, creative thinking, and strategic marketing, we help businesses turn ideas into meaningful digital experiences.' },
+  { t: 'Our Story', d: 'VIXROG was founded on a simple belief: every business deserves the opportunity to grow in the digital world. By combining technology, creative thinking, and strategic marketing, we help businesses turn ideas into meaningful digital experiences.' },
   { t: 'Our Mission', d: 'To help businesses establish their digital presence, attract customers, and grow with confidence through technology, creativity, and strategy.' },
   { t: 'Our Vision', d: 'To be a trusted digital growth partner for ambitious businesses, locally and around the world.' },
 ]
@@ -15,7 +15,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y border-t border-line">
       <div className="container-x">
-        <SectionHeading id="about-title" eyebrow="About GROVIX" title={<>Three minds. One vision. <span className="text-accent">Unlimited possibilities.</span></>} />
+        <SectionHeading id="about-title" eyebrow="About VIXROG" title={<>Three minds. One vision. <span className="text-accent">Unlimited possibilities.</span></>} />
 
         <div className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
           {blocks.map((b, i) => (
@@ -32,7 +32,7 @@ export function About() {
               <div className="card group h-full overflow-hidden transition-colors hover:border-accent/50">
                 <div className="relative aspect-[4/4.2] border-b border-line bg-gradient-to-br from-surface to-bg">
                   {f.image ? (
-                    <img src={f.image} alt={`${f.name}, GROVIX founder`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <img src={f.image} alt={`${f.name}, VIXROG founder`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   ) : (
                     <div className="grid h-full place-items-center text-line" role="img" aria-label="Founder photo placeholder"><User size={72} strokeWidth={1} /></div>
                   )}

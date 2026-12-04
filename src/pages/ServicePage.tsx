@@ -214,7 +214,7 @@ export default function ServicePage({ detail }: { detail: ServiceDetail }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-muted">Not sure which service fits? <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact') }} className="text-accent hover:underline">Tell us about your goals</a> or see <Link to="/" className="text-accent hover:underline">all GROVIX services</Link>.</p>
+            <p className="mt-8 text-sm text-muted">Not sure which service fits? <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact') }} className="text-accent hover:underline">Tell us about your goals</a> or see <Link to="/" className="text-accent hover:underline">all VIXROG services</Link>.</p>
           </div>
         </section>
 

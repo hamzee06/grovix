@@ -141,7 +141,7 @@ export const testimonials: Testimonial[] = [];
 
 export const faqs: Faq[] = [
   {
-    q: "What services does GROVIX offer?",
+    q: "What services does VIXROG offer?",
     a: "We offer website design and development, SEO, social media marketing, Meta Ads (Facebook and Instagram advertising), business development, AI automation and n8n workflow automation, and digital strategy and consulting — so one team can support your whole digital presence.",
   },
   {

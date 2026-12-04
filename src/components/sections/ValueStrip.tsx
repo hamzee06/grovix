@@ -3,7 +3,7 @@ const items = ['Technology meets creativity', 'Strategy meets execution', 'Websi
 export function ValueStrip() {
   const row = [...items, ...items]
   return (
-    <section aria-label="What GROVIX stands for" className="overflow-hidden border-y border-line bg-surface/60 py-6">
+    <section aria-label="What VIXROG stands for" className="overflow-hidden border-y border-line bg-surface/60 py-6">
       <p className="sr-only">Technology meets creativity. Strategy meets execution.</p>
       <div aria-hidden="true" className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap motion-reduce:animate-none">
         {row.map((t, i) => (

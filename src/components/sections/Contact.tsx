@@ -34,8 +34,8 @@ export function Contact({ defaultService = '' }: { defaultService?: string }) {
 
   useEffect(() => {
     const on = (e: Event) => setForm((f) => ({ ...f, selectedServices: (e as CustomEvent<string>).detail }))
-    window.addEventListener('grovix:select-service', on)
-    return () => window.removeEventListener('grovix:select-service', on)
+    window.addEventListener('vixrog:select-service', on)
+    return () => window.removeEventListener('vixrog:select-service', on)
   }, [])
 
   const set = (k: keyof InquiryInput) => (e: { target: { value: string } }) => {
@@ -81,7 +81,7 @@ export function Contact({ defaultService = '' }: { defaultService?: string }) {
       <div className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[600px] rounded-full bg-accent/[0.06] blur-[120px]" aria-hidden="true" />
       <div className="container-x relative grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHeading id="contact-title" eyebrow="Contact" title={<>Let&apos;s build something that <span className="text-accent">grows your business.</span></>} text="Have an idea, a business challenge, or a project in mind? Let's discuss how GROVIX can help." />
+          <SectionHeading id="contact-title" eyebrow="Contact" title={<>Let&apos;s build something that <span className="text-accent">grows your business.</span></>} text="Have an idea, a business challenge, or a project in mind? Let's discuss how VIXROG can help." />
           <Reveal delay={0.1}>
             <ul className="mt-10 space-y-4 border-t border-line pt-8">
               {getContactItems().map((i) => <li key={i.label}><ContactRow item={i} /></li>)}
@@ -96,7 +96,7 @@ export function Contact({ defaultService = '' }: { defaultService?: string }) {
                 <motion.div key="ok" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-12 text-center" role="status">
                   <span className="mx-auto grid h-14 w-14 place-items-center bg-accent text-bg"><Check size={28} /></span>
                   <h3 className="mt-6 font-display text-3xl font-bold">Inquiry received.</h3>
-                  <p className="mx-auto mt-3 max-w-sm text-sm text-muted">Thank you for reaching out. The GROVIX team will review your project and get back to you soon.</p>
+                  <p className="mx-auto mt-3 max-w-sm text-sm text-muted">Thank you for reaching out. The VIXROG team will review your project and get back to you soon.</p>
                   <button type="button" onClick={() => { setStatus('idle'); startedAt.current = Date.now() }} className="mt-8 text-sm text-accent underline-offset-4 hover:underline">Send another inquiry</button>
                 </motion.div>
               ) : (

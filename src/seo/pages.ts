@@ -28,12 +28,12 @@ export interface PageSeo {
   noscript: { h1: string; text: string }
 }
 
-export const BRAND = 'GROVIX'
-export const HOME_TITLE = 'GROVIX | Web Development, SEO & Digital Marketing Agency'
+export const BRAND = 'VIXROG'
+export const HOME_TITLE = 'VIXROG | Web Development, SEO & Digital Marketing Agency'
 export const HOME_DESCRIPTION =
-  'GROVIX is a digital growth agency for businesses in Pakistan and worldwide: website development, SEO, social media, Meta Ads, AI automation and n8n workflows.'
+  'VIXROG is a digital growth agency for businesses in Pakistan and worldwide: website development, SEO, social media, Meta Ads, AI automation and n8n workflows.'
 export const OG_IMAGE_PATH = '/og-image.png'
-export const OG_IMAGE_ALT = 'GROVIX: Built for Growth.'
+export const OG_IMAGE_ALT = 'VIXROG: Built for Growth.'
 
 const INDEX = 'index,follow,max-image-preview:large,max-snippet:-1'
 const trim = (u: string) => u.replace(/\/+$/, '')
@@ -98,8 +98,8 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
         { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${canonical}#website`, url: canonical, name: BRAND, description: HOME_DESCRIPTION, inLanguage: 'en', publisher: { '@id': `${canonical}#organization` } },
       ],
       noscript: {
-        h1: 'GROVIX: Built for Growth.',
-        text: 'GROVIX is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, business development, AI automation and n8n workflow automation.',
+        h1: 'VIXROG: Built for Growth.',
+        text: 'VIXROG is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, business development, AI automation and n8n workflow automation.',
       },
     }
   }

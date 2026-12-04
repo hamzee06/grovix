@@ -2,13 +2,13 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
 import { whyPoints } from '@/data/content'
 
-export function WhyGrovix() {
+export function WhyVixrog() {
   return (
     <section id="why" aria-labelledby="why-title" className="section-y border-y border-line bg-surface/40">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <SectionHeading id="why-title" eyebrow="Why GROVIX" title={<>Why businesses choose <span className="text-accent">GROVIX.</span></>} />
+            <SectionHeading id="why-title" eyebrow="Why VIXROG" title={<>Why businesses choose <span className="text-accent">VIXROG.</span></>} />
           </div>
         </div>
         <ol className="lg:col-span-7">

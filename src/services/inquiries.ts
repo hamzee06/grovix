@@ -1,7 +1,7 @@
 import type { InquiryInput } from '@/types'
 import { sanitizeInquiry, validateInquiry } from '@/utils/validation'
 
-const COOLDOWN_KEY = 'grovix:inq'
+const COOLDOWN_KEY = 'vixrog:inq'
 const MAX_PER_HOUR = 3
 const MIN_FILL_MS = 3000
 

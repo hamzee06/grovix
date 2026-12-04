@@ -1,4 +1,4 @@
-# GROVIX — Built for Growth.
+# VIXROG — Built for Growth.
 
 React + TypeScript + Vite + Tailwind + Framer Motion + Firebase (Firestore). Hosting: Vercel. Domain: Hostinger.
 

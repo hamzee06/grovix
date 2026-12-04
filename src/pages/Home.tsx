@@ -5,7 +5,7 @@ import { MobileCta } from '@/components/common/MobileCta'
 import { Hero } from '@/components/sections/Hero'
 import { ValueStrip } from '@/components/sections/ValueStrip'
 import { Services } from '@/components/sections/Services'
-import { WhyGrovix } from '@/components/sections/WhyGrovix'
+import { WhyVixrog } from '@/components/sections/WhyVixrog'
 import { Process } from '@/components/sections/Process'
 import { Work } from '@/components/sections/Work'
 import { About } from '@/components/sections/About'
@@ -31,7 +31,7 @@ export default function Home() {
         <Hero />
         <ValueStrip />
         <Services />
-        <WhyGrovix />
+        <WhyVixrog />
         <Process />
         <Work />
         <About />

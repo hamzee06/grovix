@@ -517,7 +517,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     approach: approach4('We review your business, market and current state.', 'We define goals and strategic priorities.', 'We deliver a clear, phased roadmap.', 'We support execution and revisit the plan.'),
     faqs: [
-      { q: 'Do I have to hire GROVIX to carry out the plan?', a: 'No. The roadmap is yours. We are glad to help carry it out, but you can use it with your own team or other providers.' },
+      { q: 'Do I have to hire VIXROG to carry out the plan?', a: 'No. The roadmap is yours. We are glad to help carry it out, but you can use it with your own team or other providers.' },
       { q: 'Who is strategy consulting for?', a: 'Owners and teams who want to decide where to invest first, before committing budget to a website, SEO, advertising or automation.' },
       { q: 'What will I receive?', a: 'A clear review of where you are, research on your market and a phased roadmap with priorities.' },
     ],

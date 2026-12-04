@@ -6,7 +6,7 @@ const env = import.meta.env
  * Empty values render as clearly-marked placeholders and never as fake contact details.
  */
 export const site = {
-  name: 'GROVIX',
+  name: 'VIXROG',
   tagline: 'Built for Growth.',
   url: (env.VITE_SITE_URL as string | undefined) || 'https://www.yourdomain.com',
   email: (env.VITE_CONTACT_EMAIL as string | undefined) || '',

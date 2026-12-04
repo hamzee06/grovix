@@ -4,7 +4,7 @@ import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 
  * Tiny History-API router (no extra dependency). Vercel rewrites every path to index.html,
  * so deep links like /services/seo work on refresh.
  */
-const EVT = 'grovix:navigate'
+const EVT = 'vixrog:navigate'
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p) || '/'
 

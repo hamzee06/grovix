@@ -27,6 +27,6 @@ export function goToSection(id: string) {
 
 /** Preselect a service in the contact form, then scroll to it (form exists on home and service pages). */
 export function inquireAbout(service: string) {
-  window.dispatchEvent(new CustomEvent('grovix:select-service', { detail: service }))
+  window.dispatchEvent(new CustomEvent('vixrog:select-service', { detail: service }))
   scrollWhenReady('contact')
 }

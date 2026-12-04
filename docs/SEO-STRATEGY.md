@@ -1,7 +1,7 @@
-# GROVIX SEO Strategy & Handover
+# VIXROG SEO Strategy & Handover
 
 > **Data honesty note.** No search volumes, keyword-difficulty scores or ranking data appear in this document, because none were measured. "Competition" labels are **qualitative estimates** from search intent and how generic a phrase is. Verify every keyword in Google Search Console, Google Keyword Planner (free with an Ads account), Ubersuggest, Semrush or Ahrefs before committing content budget.
-> GROVIX is a new site with no backlinks yet, so the plan favours specific, lower-competition phrases first.
+> VIXROG is a new site with no backlinks yet, so the plan favours specific, lower-competition phrases first.
 
 ---
 
@@ -16,7 +16,7 @@
 | 5 | Project screenshots were 0.65–1.1 MB PNGs (about 3 MB total). | Medium. Slows mobile loading and LCP. |
 | 6 | No pages for AI Automation or n8n, two of the seven core services. | High (missing keyword targets). |
 | 7 | Service pages had no FAQs, problem statements, use cases or related-service links. | Medium. Thin content and weak internal linking. |
-| 8 | Home hero described the brand but never said plainly what GROVIX sells. | Medium. |
+| 8 | Home hero described the brand but never said plainly what VIXROG sells. | Medium. |
 | 9 | Single generic schema block (`ProfessionalService`) with a placeholder URL. | Low–Medium. |
 | 10 | No analytics or Search Console hooks. | Medium (cannot measure). |
 
@@ -39,7 +39,7 @@ Already good: semantic HTML, one H1 per page, skip link, descriptive alt text on
 
 ### Site URL
 
-Canonical URLs use, in order: `VITE_SITE_URL` (if it is a real URL, not the placeholder) → Vercel's production URL → `https://grovix-ruby.vercel.app`. **When you connect your real domain, set `VITE_SITE_URL` in Vercel to it (e.g. `https://www.grovix.com`) and redeploy.** Everything updates by itself.
+Canonical URLs use, in order: `VITE_SITE_URL` (if it is a real URL, not the placeholder) → Vercel's production URL → `https://vixrog-ruby.vercel.app`. **When you connect your real domain, set `VITE_SITE_URL` in Vercel to it (e.g. `https://www.vixrog.com`) and redeploy.** Everything updates by itself.
 
 ## 3. Keyword strategy
 
@@ -136,9 +136,9 @@ Search intent and titles above are hypotheses; check the live results page for e
 
 ## 6. Local SEO plan
 
-1. **Google Business Profile.** Eligibility depends on having a real business location or a service-area business with a verifiable address, and Google may require video verification. If GROVIX qualifies, create it with the **exact same name** used on the site. Hide the address if you work from home (service-area business). Do not use a virtual office or fake address.
+1. **Google Business Profile.** Eligibility depends on having a real business location or a service-area business with a verifiable address, and Google may require video verification. If VIXROG qualifies, create it with the **exact same name** used on the site. Hide the address if you work from home (service-area business). Do not use a virtual office or fake address.
 2. **Consistent details (NAP).** Use one business name, one email and one phone number everywhere. The site's contact details come from `VITE_*` variables, so update them in one place.
-3. **Citations.** Only list GROVIX on reputable, relevant directories (LinkedIn company page, Clutch, GoodFirms, Pakistan business directories). Keep details identical.
+3. **Citations.** Only list VIXROG on reputable, relevant directories (LinkedIn company page, Clutch, GoodFirms, Pakistan business directories). Keep details identical.
 4. **Reviews.** Ask real clients to leave a Google or Clutch review. Never buy, fake or incentivise reviews. Only add `AggregateRating` schema if real, visible reviews exist on the page.
 5. **Location pages.** Create one only when it carries genuine, unique value (see 3.5).
 6. **International.** Keep English content global. Consider hreflang only if you later publish translated or region-specific versions.
@@ -179,7 +179,7 @@ Search intent and titles above are hypotheses; check the live results page for e
 
 **Days 1–14 (foundation).** Connect the domain; set env variables; verify Search Console; submit the sitemap; request indexing for the 14 pages; install GA4; fix founder photos; run PageSpeed Insights on home and one service page; confirm all pages are indexed.
 **Days 15–30 (measure and tighten).** Review Search Console queries; compare real queries with section 3 and adjust titles/descriptions; build LinkedIn, Clutch and directory profiles; set up Google Business Profile if eligible; collect first genuine reviews.
-**Days 31–60 (content).** Add blog infrastructure; publish articles 6, 9, 13, 5 and 7 first (n8n/AI, lowest competition, most distinctive to GROVIX); turn one real client project into a written case study with permission; link each article to its service page.
+**Days 31–60 (content).** Add blog infrastructure; publish articles 6, 9, 13, 5 and 7 first (n8n/AI, lowest competition, most distinctive to VIXROG); turn one real client project into a written case study with permission; link each article to its service page.
 **Days 61–90 (authority and iteration).** Publish articles 1–4 and 10; pursue a few quality backlinks (guest posts, partner pages, directories, relevant communities); expand or merge service pages according to Search Console data; self-host fonts; review conversions for `generate_lead`; update this plan from real data.
 
 Expect SEO to take months. No agency can promise rankings, and this plan does not.

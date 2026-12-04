@@ -59,7 +59,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-start justify-between gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} GROVIX. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} VIXROG. All rights reserved.</p>
           <p>Built for Growth.</p>
         </div>
       </div>

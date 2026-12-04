@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createServer, loadEnv, type Plugin } from 'vite'
 
 const PLACEHOLDER = /yourdomain\.com/i
-const FALLBACK_URL = 'https://grovix-ruby.vercel.app'
+const FALLBACK_URL = 'https://vixrog-ruby.vercel.app'
 
 /**
  * Resolve the public site URL used for canonicals, Open Graph, schema, sitemap and robots.txt.
@@ -71,7 +71,7 @@ export function seoPlugin(): Plugin {
   }
 
   return {
-    name: 'grovix-seo',
+    name: 'vixrog-seo',
     config(_, { mode }) {
       env = loadEnv(mode, process.cwd(), '') as Record<string, string>
       // loadEnv ignores real process env on some hosts; merge the build-host values we care about
@@ -96,7 +96,7 @@ export function seoPlugin(): Plugin {
       if (!fs.existsSync(indexFile)) return
       const template = fs.readFileSync(indexFile, 'utf8')
       const { pages, details } = await loadPages()
-      const links = [{ href: '/', label: 'GROVIX home' }, ...details.serviceDetails.map((s) => ({ href: `/services/${s.slug}`, label: s.title }))]
+      const links = [{ href: '/', label: 'VIXROG home' }, ...details.serviceDetails.map((s) => ({ href: `/services/${s.slug}`, label: s.title }))]
 
       const write = (rel: string, seo: Page) => {
         const head = `${START}\n    ${renderHead(seo, verification())}\n    ${END}`
@@ -117,7 +117,7 @@ export function seoPlugin(): Plugin {
       const urls = pages.indexablePaths().map((p) => `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc></url>`)
       fs.writeFileSync(path.join(root, outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
       fs.writeFileSync(path.join(root, outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
-      console.log(`\n[grovix-seo] site URL: ${siteUrl}\n[grovix-seo] prerendered ${details.serviceDetails.length + 1} pages + 404.html, sitemap.xml, robots.txt`)
+      console.log(`\n[vixrog-seo] site URL: ${siteUrl}\n[vixrog-seo] prerendered ${details.serviceDetails.length + 1} pages + 404.html, sitemap.xml, robots.txt`)
     },
   }
 }

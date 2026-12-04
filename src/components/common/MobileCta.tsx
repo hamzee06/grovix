@@ -41,7 +41,7 @@ export function MobileCta() {
         </a>
         {wa && (
           <a
-            href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with GROVIX on WhatsApp" tabIndex={hide ? -1 : 0}
+            href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with VIXROG on WhatsApp" tabIndex={hide ? -1 : 0}
             onClick={() => trackEvent('cta_click', { location: 'mobile_bar', type: 'whatsapp' })}
             className="grid w-12 place-items-center border border-line text-white"
           >

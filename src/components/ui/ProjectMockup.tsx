@@ -1,7 +1,7 @@
 import type { Project } from '@/types'
 
 export function Mockup({ p }: { p: Project }) {
-  if (p.image) return <img src={p.image} alt={`${p.name} website: ${p.industry} project by GROVIX`} width={1200} height={700} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+  if (p.image) return <img src={p.image} alt={`${p.name} website: ${p.industry} project by VIXROG`} width={1200} height={700} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
   const chrome = (
     <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
       <i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" /><i className="h-1.5 w-1.5 rounded-full bg-line" />

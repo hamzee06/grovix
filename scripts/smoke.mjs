@@ -18,7 +18,7 @@ async function get(pathname) {
 
 try {
   const home = await get('/')
-  assert.match(home, /<title>GROVIX/)
+  assert.match(home, /<title>VIXROG/)
   const canonical = home.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
   assert.ok(canonical, 'homepage should have a canonical URL')
   const siteOrigin = new URL(canonical).origin
@@ -51,11 +51,11 @@ try {
   assert.ok(slugs.length > 0, 'build should prerender service routes')
   for (const slug of slugs) {
     const html = await get(`/services/${slug}/index.html`)
-    assert.match(html, new RegExp(`<title>[^<]+\\| GROVIX</title>`), `${slug} should have a service-specific title`)
+    assert.match(html, new RegExp(`<title>[^<]+\\| VIXROG</title>`), `${slug} should have a service-specific title`)
     assert.match(html, new RegExp(`rel="canonical" href="[^"]*/services/${slug}"`), `${slug} should have a canonical URL`)
     assert.match(html, /property="og:title"/)
     assert.match(html, /name="twitter:image"/)
-    assert.doesNotMatch(html, /<title>GROVIX \| Digital Growth/)
+    assert.doesNotMatch(html, /<title>VIXROG \| Digital Growth/)
     assert.ok(sitemap.includes(`<loc>${siteOrigin}/services/${slug}</loc>`), `${slug} should be included in the sitemap`)
   }
 
