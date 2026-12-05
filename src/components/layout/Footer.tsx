@@ -37,6 +37,7 @@ export function Footer() {
             {nav.map((n) => (
               <li key={n.href}><a href={n.href} onClick={(e) => go(e, n.href)} className={linkCls}>{n.label.replace('Our Work', 'Our Work').replace('About Us', 'About')}</a></li>
             ))}
+            <li><Link to="/privacy-policy" className={linkCls}>Privacy Policy</Link></li>
           </ul>
         </nav>
 

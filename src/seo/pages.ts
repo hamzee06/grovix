@@ -17,7 +17,7 @@ export interface Tag { tag: 'meta' | 'link'; attrs: Record<string, string> }
 
 export interface PageSeo {
   path: string
-  kind: 'home' | 'service' | 'notfound'
+  kind: 'home' | 'service' | 'privacy' | 'notfound'
   title: string
   description: string
   canonical: string
@@ -43,7 +43,7 @@ export function servicePath(slug: string) { return `/services/${slug}` }
 
 /** Every canonical, indexable URL path on the site (drives the sitemap). */
 export function indexablePaths(): string[] {
-  return ['/', ...serviceDetails.map((s) => servicePath(s.slug))]
+  return ['/', '/privacy-policy', ...serviceDetails.map((s) => servicePath(s.slug))]
 }
 
 function organization(ctx: SeoContext) {
@@ -101,6 +101,19 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
         h1: 'VIXROG: Built for Growth.',
         text: 'VIXROG is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, business development, AI automation and n8n workflow automation.',
       },
+    }
+  }
+
+  if (clean === '/privacy-policy') {
+    const path = '/privacy-policy'
+    const canonical = abs(ctx, path)
+    const title = `Privacy Policy | ${BRAND}`
+    const description = 'Learn how VIXROG Technologies collects, uses, stores and protects information submitted through its website.'
+    return {
+      path, kind: 'privacy', title, description, canonical, robots: INDEX,
+      tags: tagsFor(ctx, { title, description, canonical, robots: INDEX, ogType: 'website' }),
+      jsonLd: [],
+      noscript: { h1: 'Privacy policy', text: 'Learn how VIXROG Technologies handles information collected through this website.' },
     }
   }
 

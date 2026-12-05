@@ -38,6 +38,9 @@ try {
   const robots = await get('/robots.txt')
   const sitemap = await get('/sitemap.xml')
   assert.ok(robots.includes(`${siteOrigin}/sitemap.xml`), 'robots.txt should point to the configured sitemap')
+  const privacy = await get('/privacy-policy/index.html')
+  assert.match(privacy, /<title>Privacy Policy \| VIXROG<\/title>/)
+  assert.ok(sitemap.includes(`<loc>${siteOrigin}/privacy-policy</loc>`), 'privacy policy should be included in the sitemap')
 
   const deployment = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'))
   assert.equal(deployment.cleanUrls, true, 'Vercel should serve clean URLs')

@@ -110,6 +110,7 @@ export function seoPlugin(): Plugin {
 
       // Home (rewrite index.html), one file per service, and a real 404 page
       write('index.html', pages.getPageSeo('/', ctx()))
+      write('privacy-policy/index.html', pages.getPageSeo('/privacy-policy', ctx()))
       for (const s of details.serviceDetails) write(`services/${s.slug}/index.html`, pages.getPageSeo(`/services/${s.slug}`, ctx()))
       write('404.html', pages.getPageSeo('/404', ctx()))
 
