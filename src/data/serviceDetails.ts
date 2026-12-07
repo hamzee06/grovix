@@ -131,7 +131,7 @@ export const serviceDetails: ServiceDetail[] = [
       { q: 'Can I edit the website myself afterwards?', a: 'If you need that, we set up a simple way to update content, and we walk you through it at handover.' },
     ],
     related: ['seo', 'ecommerce-website-development', 'meta-ads-management'],
-    relatedProjectIds: ['Oms', 'oxyphi', 'TheTrinketBloom'],
+    relatedProjectIds: ['Oms', 'oxyphi', 'MyFineTutors', 'TheTrinketBloom'],
   },
   {
     slug: 'ecommerce-website-development',

@@ -101,6 +101,17 @@ export const projects: Project[] = [
     url: "https://oxyphi.com/", // optional live link
   },
   {
+    id: "MyFineTutors",
+    name: "My Fine Tutors",
+    industry: "Education & Online Tutoring",
+    services: ["Website Development"],
+    description: "A website for My Fine Tutors, a UK online tuition provider offering one-to-one and small-group lessons from Key Stage 1 to A-Levels, with course pages and a clear path to book a free taster session.",
+    kind: "client",
+    mockup: "agency",
+    image: "/myfinetutors.webp",
+    url: "https://myfinetutors.com/",
+  },
+  {
     id: "TheTrinketBloom", // unique, no spaces
     name: "The Trinket Bloom", // project name
     industry: "E-commerce",
