@@ -9,6 +9,7 @@ import { useAnalyticsPageViews } from '@/lib/analytics'
 const ServicePage = lazy(() => import('@/pages/ServicePage'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'))
+const ReviewPage = lazy(() => import('@/pages/ReviewPage'))
 
 export default function App() {
   const path = usePathname()
@@ -17,6 +18,10 @@ export default function App() {
   if (path === '/') return <Home />
   if (path === '/privacy-policy') {
     return <Suspense fallback={<div className="min-h-screen" />}><PrivacyPolicy /></Suspense>
+  }
+
+  if (path === '/review') {
+    return <Suspense fallback={<div className="min-h-screen" />}><ReviewPage /></Suspense>
   }
 
   const slug = serviceSlugFromPath(path)

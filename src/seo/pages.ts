@@ -17,7 +17,7 @@ export interface Tag { tag: 'meta' | 'link'; attrs: Record<string, string> }
 
 export interface PageSeo {
   path: string
-  kind: 'home' | 'service' | 'privacy' | 'notfound'
+  kind: 'home' | 'service' | 'privacy' | 'review' | 'notfound'
   title: string
   description: string
   canonical: string
@@ -114,6 +114,19 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       tags: tagsFor(ctx, { title, description, canonical, robots: INDEX, ogType: 'website' }),
       jsonLd: [],
       noscript: { h1: 'Privacy policy', text: 'Learn how VIXROG Technologies handles information collected through this website.' },
+    }
+  }
+
+  // Review page: shareable with clients, but kept out of search results and the sitemap
+  if (clean === '/review') {
+    const canonical = abs(ctx, '/review')
+    const title = `Leave a Review | ${BRAND}`
+    const description = `Worked with ${BRAND}? Share your experience with a written or video review.`
+    return {
+      path: '/review', kind: 'review', title, description, canonical, robots: 'noindex,follow',
+      tags: tagsFor(ctx, { title, description, canonical, robots: 'noindex,follow', ogType: 'website' }),
+      jsonLd: [],
+      noscript: { h1: 'Leave a review', text: description },
     }
   }
 

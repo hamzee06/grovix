@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createServer, loadEnv, type Plugin } from 'vite'
 
 const PLACEHOLDER = /yourdomain\.com/i
-const FALLBACK_URL = 'https://vixrog-ruby.vercel.app'
+const FALLBACK_URL = 'https://vixrog.vercel.app'
 
 /**
  * Resolve the public site URL used for canonicals, Open Graph, schema, sitemap and robots.txt.
@@ -111,6 +111,7 @@ export function seoPlugin(): Plugin {
       // Home (rewrite index.html), one file per service, and a real 404 page
       write('index.html', pages.getPageSeo('/', ctx()))
       write('privacy-policy/index.html', pages.getPageSeo('/privacy-policy', ctx()))
+      write('review/index.html', pages.getPageSeo('/review', ctx()))
       for (const s of details.serviceDetails) write(`services/${s.slug}/index.html`, pages.getPageSeo(`/services/${s.slug}`, ctx()))
       write('404.html', pages.getPageSeo('/404', ctx()))
 

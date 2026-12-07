@@ -23,6 +23,12 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
+            <h2 className="font-display text-xl font-semibold text-white">Client reviews</h2>
+            <p className="mt-3">If you submit a review, we collect the name, optional company and role, rating, review text and optional video link you enter, and your confirmation that we may publish it. We do not ask for your email address. Reviews are stored in Google Firebase Cloud Firestore and are checked by us before publication. Once approved, your review, including your name, company, role and video link, is public on this website. To ask for your review to be changed or removed, contact us using the details on this website.</p>
+            <p className="mt-3">Video reviews are links to videos hosted on third-party services such as YouTube. A YouTube video loads only after you press play, and then YouTube’s own privacy terms apply.</p>
+          </section>
+
+          <section>
             <h2 className="font-display text-xl font-semibold text-white">How information is stored and shared</h2>
             <p className="mt-3">Inquiry submissions are stored in Google Firebase Cloud Firestore. Our website is hosted through Vercel. Google Fonts is used to serve website fonts, which may involve Google receiving technical information such as your IP address and browser details when fonts are requested. These providers process information to provide their services; their own privacy terms also apply. We do not sell inquiry information.</p>
             <p className="mt-3">The inquiry form also stores recent submission timestamps in your browser’s local storage to limit spam. These timestamps are not inquiry details and can be removed by clearing your browser storage. If Google reCAPTCHA/App Check is configured, Google may process technical information to help assess abuse.</p>

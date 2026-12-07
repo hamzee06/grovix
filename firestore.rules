@@ -37,6 +37,34 @@ service cloud.firestore {
         && request.resource.data.projectDescription.size() <= 3000;
     }
 
+    // Client reviews: the public may CREATE a review that is always "pending". Only reviews you
+    // approve (set status to "approved" in the Firebase Console) can be read by the website.
+    match /reviews/{id} {
+      allow read: if resource.data.status == 'approved';
+      allow update, delete: if false;
+
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'fullName','companyName','role','rating','reviewText','videoUrl','consent','status','createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'fullName','companyName','role','rating','reviewText','videoUrl','consent','status','createdAt'
+        ])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2 && request.resource.data.fullName.size() <= 100
+        && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 100
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.reviewText is string && request.resource.data.reviewText.size() <= 1500
+        && request.resource.data.videoUrl is string && request.resource.data.videoUrl.size() <= 300
+        && (request.resource.data.videoUrl == '' || request.resource.data.videoUrl.matches('^https://[^ ]+$'))
+        && (request.resource.data.reviewText.size() >= 10 || request.resource.data.videoUrl != '');
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
