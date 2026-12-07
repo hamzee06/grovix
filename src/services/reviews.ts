@@ -42,11 +42,16 @@ export async function submitReview(input: ReviewInput, meta: { honeypot: string;
 
   const d = sanitizeReview(input)
   try {
-    const [{ addDoc, collection, serverTimestamp }, { getDb }] = await Promise.all([
+    const [{ collection, doc, serverTimestamp, writeBatch }, { getDb }] = await Promise.all([
       import('firebase/firestore'),
       import('@/lib/firebase'),
     ])
-    await addDoc(collection(getDb(), 'reviews'), {
+    const db = getDb()
+    const reviewRef = doc(collection(db, 'reviews'))
+    // The email goes in a separate collection nobody can read from the website, so it is never public.
+    // Both documents are written together or not at all.
+    const batch = writeBatch(db)
+    batch.set(reviewRef, {
       fullName: d.fullName,
       companyName: d.companyName,
       role: d.role,
@@ -57,6 +62,12 @@ export async function submitReview(input: ReviewInput, meta: { honeypot: string;
       status: 'pending',
       createdAt: serverTimestamp(),
     })
+    batch.set(doc(db, 'review_contacts', reviewRef.id), {
+      email: d.email,
+      reviewId: reviewRef.id,
+      createdAt: serverTimestamp(),
+    })
+    await batch.commit()
     try {
       localStorage.setItem(COOLDOWN_KEY, JSON.stringify([...times, Date.now()]))
     } catch {

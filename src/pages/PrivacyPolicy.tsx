@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="font-display text-xl font-semibold text-white">Client reviews</h2>
-            <p className="mt-3">If you submit a review, we collect the name, optional company and role, rating, review text and optional video link you enter, and your confirmation that we may publish it. We do not ask for your email address. Reviews are stored in Google Firebase Cloud Firestore and are checked by us before publication. Once approved, your review, including your name, company, role and video link, is public on this website. To ask for your review to be changed or removed, contact us using the details on this website.</p>
+            <p className="mt-3">If you submit a review, we collect the name, optional company and role, rating, review text and optional video link you enter, and your confirmation that we may publish it. We also ask for your email address so we can verify that you are a real client. Your email is stored in a separate private collection, is never shown on the website and is not readable by website visitors. Reviews are stored in Google Firebase Cloud Firestore and are checked by us before publication. Once approved, your review, including your name, company, role and video link, is public on this website. To ask for your review to be changed or removed, contact us using the details on this website.</p>
             <p className="mt-3">Video reviews are links to videos hosted on third-party services such as YouTube. A YouTube video loads only after you press play, and then YouTube’s own privacy terms apply.</p>
           </section>
 

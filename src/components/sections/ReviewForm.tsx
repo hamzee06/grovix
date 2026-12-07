@@ -40,7 +40,7 @@ export function ReviewForm() {
     setForm((f) => ({ ...f, [k]: v }))
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }))
   }
-  const text = (k: 'fullName' | 'companyName' | 'role' | 'reviewText' | 'videoUrl') => ({
+  const text = (k: 'fullName' | 'email' | 'companyName' | 'role' | 'reviewText' | 'videoUrl') => ({
     id: `r-${k}`, value: form[k], onChange: (e: { target: { value: string } }) => set(k, e.target.value),
     'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `re-${k}` : undefined,
     className: `${field} ${errors[k] ? 'border-red-500/70' : 'border-line'}`,
@@ -87,6 +87,7 @@ export function ReviewForm() {
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2" aria-busy={status === 'loading'}>
       <div>{label('fullName', 'Your Name')}<input {...text('fullName')} type="text" autoComplete="name" maxLength={100} placeholder="Your name" /><Err k="fullName" /></div>
+      <div className="sm:col-span-2">{label('email', 'Your Email')}<input {...text('email')} type="email" autoComplete="email" maxLength={254} placeholder="you@company.com" /><p className="mt-1.5 text-xs text-muted/70">Only used to verify that you are a real client. It is never published.</p><Err k="email" /></div>
       <div>{label('companyName', 'Company', true)}<input {...text('companyName')} type="text" autoComplete="organization" maxLength={120} placeholder="Company or business" /><Err k="companyName" /></div>
       <div className="sm:col-span-2">{label('role', 'Your Role', true)}<input {...text('role')} type="text" maxLength={100} placeholder="e.g. Founder, Marketing Manager" /><Err k="role" /></div>
 
@@ -145,7 +146,7 @@ export function ReviewForm() {
         <button type="submit" disabled={status === 'loading'} className="inline-flex w-full items-center justify-center gap-2 bg-accent px-6 py-4 font-display text-sm font-semibold uppercase tracking-wider text-bg transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
           {status === 'loading' ? (<><LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> Sending…</>) : 'Submit Review'}
         </button>
-        <p className="mt-4 text-xs text-muted/70">Reviews are checked before publishing. We never publish your email, because we do not ask for it.</p>
+        <p className="mt-4 text-xs text-muted/70">Reviews are checked before publishing. Your email is kept private and is never shown on the website.</p>
       </div>
     </form>
   )

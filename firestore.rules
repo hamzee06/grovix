@@ -65,6 +65,21 @@ service cloud.firestore {
         && (request.resource.data.reviewText.size() >= 10 || request.resource.data.videoUrl != '');
     }
 
+    // Private reviewer emails (never readable from the website). Written together with a review.
+    match /review_contacts/{id} {
+      allow read, update, delete: if false;
+
+      allow create: if
+        request.resource.data.keys().hasOnly(['email','reviewId','createdAt'])
+        && request.resource.data.keys().hasAll(['email','reviewId','createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.reviewId is string
+        && request.resource.data.reviewId == id;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
