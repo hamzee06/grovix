@@ -89,7 +89,7 @@ export function ReviewForm() {
       <div>{label('fullName', 'Your Name')}<input {...text('fullName')} type="text" autoComplete="name" maxLength={100} placeholder="Your name" /><Err k="fullName" /></div>
       <div className="sm:col-span-2">{label('email', 'Your Email')}<input {...text('email')} type="email" autoComplete="email" maxLength={254} placeholder="you@company.com" /><p className="mt-1.5 text-xs text-muted/70">Only used to verify that you are a real client. It is never published.</p><Err k="email" /></div>
       <div>{label('companyName', 'Company', true)}<input {...text('companyName')} type="text" autoComplete="organization" maxLength={120} placeholder="Company or business" /><Err k="companyName" /></div>
-      <div className="sm:col-span-2">{label('role', 'Your Role', true)}<input {...text('role')} type="text" maxLength={100} placeholder="e.g. Founder, Marketing Manager" /><Err k="role" /></div>
+      <div>{label('role', 'Your Role', true)}<input {...text('role')} type="text" maxLength={100} placeholder="e.g. Founder, Marketing Manager" /><Err k="role" /></div>
 
       <fieldset className="sm:col-span-2" aria-describedby={errors.rating ? 're-rating' : undefined}>
         <legend className="mb-2 block text-xs font-medium uppercase tracking-wider text-muted">Your Rating</legend>
