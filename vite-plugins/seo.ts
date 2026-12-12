@@ -3,7 +3,7 @@ import path from 'node:path'
 import { createServer, loadEnv, type Plugin } from 'vite'
 
 const PLACEHOLDER = /yourdomain\.com/i
-const FALLBACK_URL = 'https://vixrog.vercel.app'
+const FALLBACK_URL = 'https://www.vixrog.com'
 
 /**
  * Resolve the public site URL used for canonicals, Open Graph, schema, sitemap and robots.txt.
@@ -50,8 +50,9 @@ export function seoPlugin(): Plugin {
     email: env.VITE_CONTACT_EMAIL || undefined,
     sameAs: [env.VITE_LINKEDIN_URL, env.VITE_INSTAGRAM_URL, env.VITE_FACEBOOK_URL].filter(Boolean) as string[],
   })
-  const verification = () =>
-    env.VITE_GSC_VERIFICATION ? `<meta name="google-site-verification" content="${esc(env.VITE_GSC_VERIFICATION)}" />` : ''
+  // Public Search Console token (it is visible in the page source anyway); env var overrides it.
+  const GSC_TOKEN = env.VITE_GSC_VERIFICATION || 'rNoxqdanmcaw5zaLHcTGYAg4GF3a6VF83QmgHbB0UEE'
+  const verification = () => `<meta name="google-site-verification" content="${esc(GSC_TOKEN)}" />`
 
   let cached: Promise<{ pages: PageModule; details: typeof import('../src/data/serviceDetails') }> | undefined
   /** Load the TypeScript SEO data through a throwaway Vite SSR server (handles TS without a separate build). */

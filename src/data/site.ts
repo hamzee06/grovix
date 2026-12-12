@@ -8,7 +8,7 @@ const env = import.meta.env
 export const site = {
   name: 'VIXROG',
   tagline: 'Built for Growth.',
-  url: (env.VITE_SITE_URL as string | undefined) || 'https://www.yourdomain.com',
+  url: (env.VITE_SITE_URL as string | undefined) || 'https://www.vixrog.com',
   email: (env.VITE_CONTACT_EMAIL as string | undefined) || 'vixrogsolutions@gmail.com',
   /** digits only incl. country code, e.g. 15551234567 */
   whatsapp: (env.VITE_WHATSAPP_NUMBER as string | undefined) || '923364606346',
