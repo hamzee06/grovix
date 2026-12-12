@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="font-display text-xl font-semibold text-white">Contact us</h2>
-            <p className="mt-3">For privacy questions or requests, email <a className="text-accent underline underline-offset-4" href="mailto:sameerahmedjan@gmail.com">sameerahmedjan@gmail.com</a>.</p>
+            <p className="mt-3">For privacy questions or requests, email <a className="text-accent underline underline-offset-4" href="mailto:vixrogsolutions@gmail.com">vixrogsolutions@gmail.com</a>.</p>
           </section>
         </div>
       </main>
