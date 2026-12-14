@@ -50,9 +50,15 @@ export function seoPlugin(): Plugin {
     email: env.VITE_CONTACT_EMAIL || undefined,
     sameAs: [env.VITE_LINKEDIN_URL, env.VITE_INSTAGRAM_URL, env.VITE_FACEBOOK_URL].filter(Boolean) as string[],
   })
-  // Public Search Console token (it is visible in the page source anyway); env var overrides it.
-  const GSC_TOKEN = env.VITE_GSC_VERIFICATION || 'rNoxqdanmcaw5zaLHcTGYAg4GF3a6VF83QmgHbB0UEE'
-  const verification = () => `<meta name="google-site-verification" content="${esc(GSC_TOKEN)}" />`
+  // Public Search Console tokens (visible in page source anyway). Several can coexist, e.g. one per
+  // property or Google account; VITE_GSC_VERIFICATION (if set) is added on top.
+  const GSC_TOKENS = [
+    'rNoxqdanmcaw5zaLHcTGYAg4GF3a6VF83QmgHbB0UEE',
+    'LquklWN_RE77ZuW5iXjaO4e5AZxwp4TeScwBnIC1cg8',
+    env.VITE_GSC_VERIFICATION,
+  ].filter((t, i, a): t is string => !!t && a.indexOf(t) === i)
+  const verification = () =>
+    GSC_TOKENS.map((t) => `<meta name="google-site-verification" content="${esc(t)}" />`).join('\n    ')
 
   let cached: Promise<{ pages: PageModule; details: typeof import('../src/data/serviceDetails') }> | undefined
   /** Load the TypeScript SEO data through a throwaway Vite SSR server (handles TS without a separate build). */
