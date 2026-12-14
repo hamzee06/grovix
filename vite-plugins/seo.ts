@@ -53,7 +53,6 @@ export function seoPlugin(): Plugin {
   // Public Search Console tokens (visible in page source anyway). Several can coexist, e.g. one per
   // property or Google account; VITE_GSC_VERIFICATION (if set) is added on top.
   const GSC_TOKENS = [
-    'rNoxqdanmcaw5zaLHcTGYAg4GF3a6VF83QmgHbB0UEE',
     'LquklWN_RE77ZuW5iXjaO4e5AZxwp4TeScwBnIC1cg8',
     env.VITE_GSC_VERIFICATION,
   ].filter((t, i, a): t is string => !!t && a.indexOf(t) === i)
