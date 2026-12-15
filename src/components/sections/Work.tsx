@@ -4,11 +4,13 @@ import { ArrowUpRight, X } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
 import { projects } from '@/data/content'
+import { Link } from '@/lib/router'
 import { scrollToId } from '@/utils/scroll'
 import { Mockup } from '@/components/ui/ProjectMockup'
 import type { Project } from '@/types'
 
-export function Work() {
+export function Work({ allProjects = false }: { allProjects?: boolean }) {
+  const displayedProjects = allProjects ? projects : projects.slice(0, 6)
   const [sel, setSel] = useState<Project | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -62,15 +64,15 @@ export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="section-y">
       <div className="container-x">
-        <SectionHeading id="work-title" eyebrow="Our Work" title="Selected work." text="Explore the digital experiences and creative solutions behind our work." />
-        {projects.every((p) => p.kind === 'concept') && (
+        <SectionHeading id="work-title" eyebrow="Our Work" title={allProjects ? 'All projects.' : 'Selected work.'} text="Explore the digital experiences and creative solutions behind our work." />
+        {displayedProjects.every((p) => p.kind === 'concept') && (
           <p className="mt-6 inline-block border border-dashed border-accent/40 px-3 py-1.5 text-xs text-accent/90">
             The projects below are concept demonstrations, not client work. Real projects will be added as they launch.
           </p>
         )}
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {projects.map((p, i) => (
+          {displayedProjects.map((p, i) => (
             <Reveal key={p.id} as="article" delay={(i % 2) * 0.1} className={i === 0 || i === 3 ? 'md:col-span-1' : ''}>
               <div className="group card h-full overflow-hidden transition-colors duration-300 hover:border-accent/50">
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
@@ -94,6 +96,13 @@ export function Work() {
             </Reveal>
           ))}
         </div>
+        {!allProjects && (
+          <div className="mt-10 text-center">
+            <Link to="/projects" className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent">
+              View all projects <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
 
       <AnimatePresence onExitComplete={() => returnFocusRef.current?.focus()}>

@@ -17,7 +17,7 @@ export interface Tag { tag: 'meta' | 'link'; attrs: Record<string, string> }
 
 export interface PageSeo {
   path: string
-  kind: 'home' | 'service' | 'privacy' | 'review' | 'notfound'
+  kind: 'home' | 'service' | 'privacy' | 'review' | 'projects' | 'notfound'
   title: string
   description: string
   canonical: string
@@ -43,7 +43,7 @@ export function servicePath(slug: string) { return `/services/${slug}` }
 
 /** Every canonical, indexable URL path on the site (drives the sitemap). */
 export function indexablePaths(): string[] {
-  return ['/', '/privacy-policy', ...serviceDetails.map((s) => servicePath(s.slug))]
+  return ['/', '/privacy-policy', '/projects', ...serviceDetails.map((s) => servicePath(s.slug))]
 }
 
 function organization(ctx: SeoContext) {
@@ -127,6 +127,18 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       tags: tagsFor(ctx, { title, description, canonical, robots: 'noindex,follow', ogType: 'website' }),
       jsonLd: [],
       noscript: { h1: 'Leave a review', text: description },
+    }
+  }
+
+  if (clean === '/projects') {
+    const canonical = abs(ctx, '/projects')
+    const title = `Our Projects | ${BRAND}`
+    const description = `Explore websites and digital experiences created by ${BRAND}.`
+    return {
+      path: '/projects', kind: 'projects', title, description, canonical, robots: INDEX,
+      tags: tagsFor(ctx, { title, description, canonical, robots: INDEX, ogType: 'website' }),
+      jsonLd: [],
+      noscript: { h1: 'Our projects', text: description },
     }
   }
 

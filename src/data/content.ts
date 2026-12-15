@@ -122,6 +122,17 @@ export const projects: Project[] = [
     image: "/work3.webp", // screenshot, see step 2
     url: "https://thetrinketbloom.shop/", // optional live link
   },
+  {
+    id: "MariamCrockery",
+    name: "Mariam Crockery & Electronics",
+    industry: "E-commerce & Homeware",
+    services: ["Website Development"],
+    description: "An online store for crockery, kitchenware, copper products, and Multani blue pottery, with local delivery and nationwide shipping.",
+    kind: "client",
+    mockup: "store",
+    image:"/mariamcrockerye.png",
+    url: "https://mariamcrockery.vercel.app/",
+  },
   
 ];
 

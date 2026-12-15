@@ -41,6 +41,10 @@ try {
   const privacy = await get('/privacy-policy/index.html')
   assert.match(privacy, /<title>Privacy Policy \| VIXROG<\/title>/)
   assert.ok(sitemap.includes(`<loc>${siteOrigin}/privacy-policy</loc>`), 'privacy policy should be included in the sitemap')
+  const projects = await get('/projects/index.html')
+  assert.match(projects, /<title>Our Projects \| VIXROG<\/title>/)
+  assert.match(projects, new RegExp(`rel="canonical" href="${siteOrigin}/projects"`))
+  assert.ok(sitemap.includes(`<loc>${siteOrigin}/projects</loc>`), 'projects page should be included in the sitemap')
 
   const deployment = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'))
   assert.equal(deployment.cleanUrls, true, 'Vercel should serve clean URLs')

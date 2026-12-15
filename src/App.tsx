@@ -10,6 +10,7 @@ const ServicePage = lazy(() => import('@/pages/ServicePage'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'))
 const ReviewPage = lazy(() => import('@/pages/ReviewPage'))
+const Projects = lazy(() => import('@/pages/Projects'))
 
 export default function App() {
   const path = usePathname()
@@ -22,6 +23,10 @@ export default function App() {
 
   if (path === '/review') {
     return <Suspense fallback={<div className="min-h-screen" />}><ReviewPage /></Suspense>
+  }
+
+  if (path === '/projects') {
+    return <Suspense fallback={<div className="min-h-screen" />}><Projects /></Suspense>
   }
 
   const slug = serviceSlugFromPath(path)

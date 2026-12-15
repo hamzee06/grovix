@@ -118,6 +118,7 @@ export function seoPlugin(): Plugin {
       write('index.html', pages.getPageSeo('/', ctx()))
       write('privacy-policy/index.html', pages.getPageSeo('/privacy-policy', ctx()))
       write('review/index.html', pages.getPageSeo('/review', ctx()))
+      write('projects/index.html', pages.getPageSeo('/projects', ctx()))
       for (const s of details.serviceDetails) write(`services/${s.slug}/index.html`, pages.getPageSeo(`/services/${s.slug}`, ctx()))
       write('404.html', pages.getPageSeo('/404', ctx()))
 
