@@ -130,7 +130,7 @@ export const projects: Project[] = [
     description: "An online store for crockery, kitchenware, copper products, and Multani blue pottery, with local delivery and nationwide shipping.",
     kind: "client",
     mockup: "store",
-    image:"/mariamcrockerye.png",
+    image: "/mariamcrockery.webp",
     url: "https://mariamcrockery.vercel.app/",
   },
   
