@@ -96,7 +96,6 @@ See section 5.
 | `/services/social-media-marketing` | social media marketing services | content calendar, social media management |
 | `/services/meta-ads-management` | Meta Ads management | Facebook ads management, Instagram ads, retargeting |
 | `/services/performance-marketing` | performance marketing | conversion tracking, lead generation ads |
-| `/services/lead-generation-prospecting` | lead generation services | B2B prospecting, sales funnel |
 | `/services/b2b-partnerships-alliances` | B2B partnerships | referral/channel partnerships |
 | `/services/digital-strategy-consulting` | digital strategy consulting | marketing roadmap, growth planning |
 | `/services/ai-automation` | AI automation services | business process automation, AI for small business |
@@ -119,7 +118,7 @@ The blog **infrastructure was not built**. Publishing thin placeholder articles 
 | 1 | how much does a business website cost | I/C | How Much Does a Business Website Cost? | What affects the price of a business website, from pages and features to platform, and how to budget sensibly. | `business-website-cost` | custom-website-development |
 | 2 | why small businesses need SEO | I | Why Small Businesses Need SEO | How SEO brings in customers who are already searching, and where a small business should start. | `why-small-businesses-need-seo` | seo |
 | 3 | SEO vs paid ads | I/C | SEO vs Paid Advertising: Which Should You Choose? | The differences in cost, speed and results, and how to combine both. | `seo-vs-paid-advertising` | seo, meta-ads-management |
-| 4 | how to get leads from a website | I | How to Generate More Leads Through Your Website | Practical changes to pages, forms and follow-up that turn visitors into enquiries. | `generate-leads-from-website` | custom-website-development, lead-generation-prospecting |
+| 4 | how to get leads from a website | I | How to Generate More Leads Through Your Website | Practical changes to pages, forms and follow-up that turn visitors into enquiries. | `generate-leads-from-website` | custom-website-development |
 | 5 | AI automation for small business | I | How AI Automation Can Save Your Business Time | Real examples of tasks small businesses can automate and where a person should stay involved. | `ai-automation-save-time` | ai-automation |
 | 6 | what is n8n | I | What Is n8n Workflow Automation? | A plain-English explanation of n8n, how it works and when it is a good fit. | `what-is-n8n` | n8n-workflow-automation |
 | 7 | automate customer inquiries | I | How to Automate Customer Inquiries | Capture, sort and answer enquiries faster without losing the personal touch. | `automate-customer-inquiries` | ai-automation, n8n-workflow-automation |

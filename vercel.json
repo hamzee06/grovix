@@ -41,6 +41,16 @@
       "source": "/services/paid-social",
       "destination": "/services/meta-ads-management",
       "permanent": true
+    },
+    {
+      "source": "/services/lead-generation-prospecting",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/b2b-partnerships-alliances",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

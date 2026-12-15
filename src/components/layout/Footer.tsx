@@ -12,7 +12,6 @@ const footerServices = [
   { label: 'Meta Ads Management', slug: 'meta-ads-management' },
   { label: 'AI Automation', slug: 'ai-automation' },
   { label: 'n8n Workflow Automation', slug: 'n8n-workflow-automation' },
-  { label: 'Business Development', slug: 'lead-generation-prospecting' },
 ]
 
 export function Footer() {

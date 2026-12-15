@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Briefcase, Compass, Globe, Heart, Megaphone, MessageCircle, Search, Share2, Workflow, Wrench } from 'lucide-react'
+import { ArrowUpRight, Compass, Globe, Heart, Megaphone, MessageCircle, Search, Share2, Workflow, Wrench } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { Reveal } from '@/components/common/Reveal'
@@ -12,14 +12,14 @@ import type { ServiceKey } from '@/types'
 const icons: Record<ServiceKey, ReactNode> = {
   audit: <Wrench size={22} />,
   web: <Globe size={22} />, seo: <Search size={22} />, social: <Share2 size={22} />,
-  ads: <Megaphone size={22} />, bizdev: <Briefcase size={22} />, automation: <Workflow size={22} />, strategy: <Compass size={22} />,
+  ads: <Megaphone size={22} />, automation: <Workflow size={22} />, strategy: <Compass size={22} />,
 }
 
 // Layout variation: bento spans on large screens
 const spans: Record<ServiceKey, string> = {
   audit: 'lg:col-span-12',
-  web: 'lg:col-span-7', seo: 'lg:col-span-5', social: 'lg:col-span-4',
-  ads: 'lg:col-span-4', bizdev: 'lg:col-span-4', automation: 'lg:col-span-12', strategy: 'lg:col-span-12',
+  web: 'lg:col-span-7', seo: 'lg:col-span-5', social: 'lg:col-span-6',
+  ads: 'lg:col-span-6', automation: 'lg:col-span-12', strategy: 'lg:col-span-12',
 }
 
 const wide = (k: ServiceKey) => k === 'strategy' || k === 'automation' || k === 'audit'
@@ -135,13 +135,6 @@ function Visual({ k }: { k: ServiceKey }) {
         <div className={`${base} mt-8 flex items-center gap-1`} aria-hidden="true">
           {[100, 70, 45, 25].map((w, i) => <div key={i} className="h-8 bg-line transition-colors duration-500 group-hover:bg-accent" style={{ width: `${w / 2.2}%`, clipPath: 'polygon(0 0,100% 15%,100% 85%,0 100%)', transitionDelay: `${i * 80}ms` }} />)}
         </div>
-      )
-    case 'bizdev':
-      return (
-        <svg viewBox="0 0 200 60" className={`${base} mt-8 h-14 w-full`} aria-hidden="true">
-          <path d="M0 50 L40 40 L80 44 L120 24 L160 18 L200 4" fill="none" stroke="#272A32" strokeWidth="2" />
-          <path d="M0 50 L40 40 L80 44 L120 24 L160 18 L200 4" fill="none" stroke="#A3E635" strokeWidth="2" strokeDasharray="260" strokeDashoffset="260" className="transition-all duration-1000 group-hover:[stroke-dashoffset:0]" />
-        </svg>
       )
     case 'automation':
       return (

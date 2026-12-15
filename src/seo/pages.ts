@@ -53,7 +53,7 @@ function organization(ctx: SeoContext) {
     name: BRAND,
     url: abs(ctx, '/'),
     slogan: 'Built for Growth.',
-    description: 'Digital growth agency offering website development, SEO, social media marketing, Meta Ads, business development, AI automation and digital strategy.',
+    description: 'Digital growth agency offering website development, SEO, social media marketing, Meta Ads, AI automation and digital strategy.',
     logo: { '@type': 'ImageObject', url: abs(ctx, '/logo-512.png'), width: 512, height: 512 },
   }
   if (ctx.email) org.email = ctx.email
@@ -99,7 +99,7 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       ],
       noscript: {
         h1: 'VIXROG: Built for Growth.',
-        text: 'VIXROG is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, business development, AI automation and n8n workflow automation.',
+        text: 'VIXROG is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, AI automation and n8n workflow automation.',
       },
     }
   }

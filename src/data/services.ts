@@ -42,14 +42,6 @@ export const services: Service[] = [
     slug: 'meta-ads-management',
   },
   {
-    key: 'bizdev',
-    title: 'Business Development',
-    description: 'Identify opportunities, strengthen your business strategy, and create sustainable growth.',
-    capabilities: ['Business Growth Strategies', 'Lead Generation', 'Sales Funnel Optimization', 'Market Research', 'Competitor Analysis', 'Business Expansion Strategies'],
-    inquiryValue: 'Business Development',
-    slug: 'lead-generation-prospecting',
-  },
-  {
     key: 'automation',
     title: 'AI Automation & n8n Workflows',
     description: 'Automate repetitive work and connect your tools so inquiries, follow-ups and reports run on their own.',
@@ -88,14 +80,6 @@ export const serviceGroups: ServiceGroup[] = [
       { label: 'Social Media Marketing (SMM)', inquiryValue: 'Social Media Marketing', slug: 'social-media-marketing' },
       { label: 'Meta Ads Management', inquiryValue: 'Meta Ads', slug: 'meta-ads-management' },
       { label: 'Performance Marketing', inquiryValue: 'Meta Ads', slug: 'performance-marketing' },
-    ],
-  },
-  {
-    title: 'Business Development',
-    blurb: 'Open new doors and grow your pipeline.',
-    items: [
-      { label: 'Lead Generation & Prospecting', inquiryValue: 'Business Development', slug: 'lead-generation-prospecting' },
-      { label: 'B2B Partnerships & Alliances', inquiryValue: 'Business Development', slug: 'b2b-partnerships-alliances' },
     ],
   },
   {

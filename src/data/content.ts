@@ -7,7 +7,7 @@ export const whyPoints = [
   },
   {
     title: "One Growth Partner",
-    text: "Technology, marketing, and business development under one roof.",
+    text: "Technology, marketing, and automation under one roof.",
   },
   {
     title: "Creative Execution",
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     id: "MZCleaners", // unique, no spaces
     name: "MZ Cleaners", // project name
     industry: "Cleaning Services", // industry or sector
-    services: ["SEO", "Business Development"], // services provided
+    services: ["SEO", "Social Media Marketing"], // services provided
     description: "Search and paid-social marketing for a Manchester residential and commercial cleaning company, helping its services and local areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     id: "MZWorks", // unique, no spaces
     name: "MZ Works", // project name
     industry: "Property Maintenance & Trades",
-    services: ["SEO", "Business Development"],
+    services: ["SEO", "Social Media Marketing"],
     description: "Search and paid-social marketing for a Manchester multi-trade property maintenance contractor, helping its trade services and coverage areas get found online.",
     kind: "client", // 'client' removes the "Concept project" badge
     mockup: "local",
@@ -164,7 +164,7 @@ export const testimonials: Testimonial[] = [];
 export const faqs: Faq[] = [
   {
     q: "What services does VIXROG offer?",
-    a: "We offer website design and development, SEO, social media marketing, Meta Ads (Facebook and Instagram advertising), business development, AI automation and n8n workflow automation, and digital strategy and consulting — so one team can support your whole digital presence.",
+    a: "We offer website design and development, SEO, social media marketing, Meta Ads (Facebook and Instagram advertising), AI automation and n8n workflow automation, and digital strategy and consulting — so one team can support your whole digital presence.",
   },
   {
     q: "How does your project process work?",
@@ -210,7 +210,6 @@ export const serviceOptions = [
   "SEO",
   "Social Media Marketing",
   "Meta Ads",
-  "Business Development",
   "AI Automation",
   "Digital Strategy",
   "Multiple Services",
