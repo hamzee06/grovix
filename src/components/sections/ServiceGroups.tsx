@@ -33,7 +33,7 @@ export function ServiceGroups() {
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                 {...(isOpen ? {} : { inert: '' })}
               >
-                <ul className="overflow-hidden border-t border-line">
+                <div className="overflow-hidden"><ul className="border-t border-line">
                   {g.items.map((it) => (
                     <li key={it.label} className="border-b border-line last:border-b-0">
                       <Link to={`/services/${it.slug}`} className="group flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm text-muted transition-colors hover:bg-bg hover:text-white">
@@ -42,7 +42,7 @@ export function ServiceGroups() {
                       </Link>
                     </li>
                   ))}
-                </ul>
+                </ul></div>
               </div>
             </div>
           </Reveal>

@@ -55,6 +55,13 @@ Add Firebase Auth + an `admin` custom claim, then relax `read, update` on `conta
 ## SEO
 
 Every route is prerendered at build time into its own HTML file with unique metadata, JSON-LD, a sitemap and `robots.txt`.
+The full page content is rendered by React into `#root` (`src/entry-server.tsx`, driven by `vite-plugins/seo.ts`), and the browser then hydrates it (`src/main.tsx`), so crawlers and visitors without JavaScript get the real page.
+
+Rules for new code so prerendering and hydration keep working:
+- Do not touch `window`, `document`, `localStorage` or `IntersectionObserver` while rendering; use `useEffect` or event handlers.
+- Never ship hidden content in the first render (no `initial={{ opacity: 0 }}`). Use `Reveal`, the `.fade-up` CSS class, or `useArmed()` to add entrance animations after hydration.
+- Keep collapsed content (FAQ answers, menus with links) in the DOM and hide it with CSS, so it is in the HTML.
+- Avoid values that differ between server and browser (random numbers, the current date or time, viewport size) in the first render.
 
 - Edit page titles, descriptions and schema in `src/seo/pages.ts` and the service copy in `src/data/serviceDetails.ts`.
 - Add a service: add an entry to `serviceDetails.ts` (it is added to the sitemap and prerender automatically), then link it from `services.ts`.
