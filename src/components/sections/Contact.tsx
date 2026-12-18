@@ -91,7 +91,7 @@ export function Contact({ defaultService = '' }: { defaultService?: string }) {
 
         <Reveal className="lg:col-span-7" delay={0.1}>
           <div className="card relative p-6 md:p-10">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {status === 'success' ? (
                 <motion.div key="ok" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-12 text-center" role="status">
                   <span className="mx-auto grid h-14 w-14 place-items-center bg-accent text-bg"><Check size={28} /></span>

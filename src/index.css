@@ -55,3 +55,28 @@
   .card { @apply border border-line bg-surface; }
   .placeholder-hint { @apply ml-2 rounded-sm border border-dashed border-accent/40 px-1.5 py-0.5 align-middle text-[10px] font-medium uppercase tracking-wider text-accent/80; }
 }
+
+
+/* ---------- Progressive entrance animations ----------
+   The prerendered HTML is always fully visible. These effects are layered on top, either as CSS keyframes
+   that need no JavaScript (hero) or by JS arming them after hydration (scroll reveal). */
+@keyframes fade-up { from { opacity: 0; transform: translateY(var(--fade-y, 20px)); } to { opacity: 1; transform: none; } }
+@keyframes fade-scale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes bar-grow { from { height: 0; } }
+.fade-up { animation: fade-up var(--fade-d, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--fade-delay, 0s) both; }
+.fade-scale { animation: fade-scale 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+.bar-grow { animation: bar-grow 0.7s ease-out var(--fade-delay, 0s) both; }
+
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+[data-reveal='hidden'] { opacity: 0; transform: translateY(var(--reveal-y, 24px)); }
+[data-reveal='shown'] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .fade-scale, .bar-grow { animation: none; }
+  [data-reveal] { transition: none; }
+  [data-reveal='hidden'] { opacity: 1; transform: none; }
+}

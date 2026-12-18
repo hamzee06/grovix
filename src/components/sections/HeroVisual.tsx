@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { motion, type MotionStyle, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { Search, TrendingUp } from 'lucide-react'
 import { useState } from 'react'
 import type { PointerEvent } from 'react'
@@ -104,14 +104,11 @@ export function HeroVisual() {
           >
             {bars.map((h, i) => (
               <motion.span key={i}
-                initial={{ height: 0 }}
+                initial={false}
                 animate={{ height: `${h}%`, scaleY: chartHovered ? [1, 0.72, 1.14, 1] : 1 }}
-                transition={{
-                  height: { delay: 0.8 + i * 0.07, duration: 0.7, ease: 'easeOut' },
-                  scaleY: { delay: i * 0.045, duration: 0.65, ease: 'easeInOut' },
-                }}
-                style={{ transformOrigin: 'bottom' }}
-                className={`flex-1 ${i === bars.length - 1 ? 'bg-accent' : 'bg-line'}`} />
+                transition={{ scaleY: { delay: i * 0.045, duration: 0.65, ease: 'easeInOut' } }}
+                style={{ transformOrigin: 'bottom', '--fade-delay': `${0.8 + i * 0.07}s` } as MotionStyle}
+                className={`bar-grow flex-1 ${i === bars.length - 1 ? 'bg-accent' : 'bg-line'}`} />
             ))}
           </div>
           <p className="mt-3 text-[9px] uppercase tracking-widest text-muted/70">Illustrative UI</p>

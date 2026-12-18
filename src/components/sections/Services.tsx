@@ -1,3 +1,4 @@
+import { useArmed } from '@/hooks/useArmed'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Compass, Globe, Heart, Megaphone, MessageCircle, Search, Share2, Workflow, Wrench } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -25,6 +26,7 @@ const spans: Record<ServiceKey, string> = {
 const wide = (k: ServiceKey) => k === 'strategy' || k === 'automation' || k === 'audit'
 
 function Visual({ k }: { k: ServiceKey }) {
+  const armed = useArmed()
   const base = 'pointer-events-none select-none'
   switch (k) {
     case 'audit': {
@@ -44,8 +46,9 @@ function Visual({ k }: { k: ServiceKey }) {
       }
       return (
         <motion.div
+          key={armed ? 'armed' : 'static'}
           variants={sequence}
-          initial="hidden"
+          initial={armed ? 'hidden' : false}
           whileInView="visible"
           whileHover="hover"
           viewport={{ margin: '-40px' }}
@@ -97,8 +100,9 @@ function Visual({ k }: { k: ServiceKey }) {
       ]
       return (
         <motion.div
+          key={armed ? 'armed' : 'static'}
           variants={sequence}
-          initial="hidden"
+          initial={armed ? 'hidden' : false}
           whileInView="visible"
           whileHover="hover"
           viewport={{ margin: '-40px' }}
