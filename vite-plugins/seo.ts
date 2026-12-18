@@ -30,12 +30,6 @@ function renderHead(seo: Page, extra: string) {
   return `<title>${escText(seo.title)}</title>\n    ${[...tags, ...ld, extra].filter(Boolean).join('\n    ')}`
 }
 
-function renderNoscript(seo: Page, links: { href: string; label: string }[]) {
-  return `<noscript><main><h1>${escText(seo.noscript.h1)}</h1><p>${escText(seo.noscript.text)}</p><nav aria-label="Services"><ul>${links
-    .map((l) => `<li><a href="${esc(l.href)}">${escText(l.label)}</a></li>`)
-    .join('')}</ul></nav><p>Please enable JavaScript to use this website.</p></main></noscript>`
-}
-
 const START = '<!--seo-head-start-->'
 const END = '<!--seo-head-end-->'
 
@@ -76,6 +70,33 @@ export function seoPlugin(): Plugin {
     return cached
   }
 
+  /**
+   * A throwaway Vite SSR server that stays open while pages render (lazy page chunks are imported
+   * on demand), then is closed. Same alias/env/define as the real build so server output matches the browser's.
+   */
+  async function startRenderer() {
+    const server = await createServer({
+      root,
+      configFile: false,
+      mode: 'production',
+      appType: 'custom',
+      logLevel: 'error',
+      resolve: { alias: { '@': path.resolve(root, 'src') } },
+      define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl) },
+      server: { middlewareMode: true, hmr: false, ws: false },
+      optimizeDeps: { noDiscovery: true, include: [] },
+    })
+    try {
+      const pages = (await server.ssrLoadModule('/src/seo/pages.ts')) as PageModule
+      const details = (await server.ssrLoadModule('/src/data/serviceDetails.ts')) as typeof import('../src/data/serviceDetails')
+      const entry = (await server.ssrLoadModule('/src/entry-server.tsx')) as { render: (path: string) => Promise<string> }
+      return { pages, details, render: entry.render, close: () => server.close() }
+    } catch (e) {
+      await server.close()
+      throw e
+    }
+  }
+
   return {
     name: 'vixrog-seo',
     config(_, { mode }) {
@@ -101,32 +122,39 @@ export function seoPlugin(): Plugin {
       const indexFile = path.join(root, outDir, 'index.html')
       if (!fs.existsSync(indexFile)) return
       const template = fs.readFileSync(indexFile, 'utf8')
-      const { pages, details } = await loadPages()
-      const links = [{ href: '/', label: 'VIXROG home' }, ...details.serviceDetails.map((s) => ({ href: `/services/${s.slug}`, label: s.title }))]
+      const { pages, details, render, close } = await startRenderer()
 
-      const write = (rel: string, seo: Page) => {
-        const head = `${START}\n    ${renderHead(seo, verification())}\n    ${END}`
-        let html = template.replace(new RegExp(`${START}[\\s\\S]*?${END}`), head)
-        const ns = renderNoscript(seo, links)
-        html = html.replace('<div id="root"></div>', () => `<div id="root"></div>\n    ${ns}`)
-        const file = path.join(root, outDir, rel)
-        fs.mkdirSync(path.dirname(file), { recursive: true })
-        fs.writeFileSync(file, html)
+      try {
+        const write = async (rel: string, urlPath: string) => {
+          const seo = pages.getPageSeo(urlPath, ctx())
+          const head = `${START}\n    ${renderHead(seo, verification())}\n    ${END}`
+          let html = template.replace(new RegExp(`${START}[\\s\\S]*?${END}`), head)
+          // Real page content, rendered by React at build time, so crawlers and no-JS visitors get the full page.
+          const app = await render(urlPath)
+          if (!html.includes('<div id="root"></div>')) throw new Error('[vixrog-seo] <div id="root"></div> not found in index.html')
+          html = html.replace('<div id="root"></div>', () => `<div id="root">${app}</div>`)
+          const file = path.join(root, outDir, rel)
+          fs.mkdirSync(path.dirname(file), { recursive: true })
+          fs.writeFileSync(file, html)
+        }
+
+        // Home (rewrites index.html), the other pages, one file per service, and a real 404 page
+        await write('index.html', '/')
+        await write('privacy-policy/index.html', '/privacy-policy')
+        await write('review/index.html', '/review')
+        await write('projects/index.html', '/projects')
+        for (const s of details.serviceDetails) await write(`services/${s.slug}/index.html`, `/services/${s.slug}`)
+        await write('404.html', '/404')
+
+        // sitemap.xml: only canonical, indexable pages
+        const lastmod = new Date().toISOString().slice(0, 10)
+        const urls = pages.indexablePaths().map((p) => `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc><lastmod>${lastmod}</lastmod></url>`)
+        fs.writeFileSync(path.join(root, outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+        fs.writeFileSync(path.join(root, outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
+        console.log(`\n[vixrog-seo] site URL: ${siteUrl}\n[vixrog-seo] prerendered ${details.serviceDetails.length + 4} pages + 404.html, sitemap.xml, robots.txt`)
+      } finally {
+        await close()
       }
-
-      // Home (rewrite index.html), one file per service, and a real 404 page
-      write('index.html', pages.getPageSeo('/', ctx()))
-      write('privacy-policy/index.html', pages.getPageSeo('/privacy-policy', ctx()))
-      write('review/index.html', pages.getPageSeo('/review', ctx()))
-      write('projects/index.html', pages.getPageSeo('/projects', ctx()))
-      for (const s of details.serviceDetails) write(`services/${s.slug}/index.html`, pages.getPageSeo(`/services/${s.slug}`, ctx()))
-      write('404.html', pages.getPageSeo('/404', ctx()))
-
-      // sitemap.xml: only canonical, indexable pages
-      const urls = pages.indexablePaths().map((p) => `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc></url>`)
-      fs.writeFileSync(path.join(root, outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
-      fs.writeFileSync(path.join(root, outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
-      console.log(`\n[vixrog-seo] site URL: ${siteUrl}\n[vixrog-seo] prerendered ${details.serviceDetails.length + 1} pages + 404.html, sitemap.xml, robots.txt`)
     },
   }
 }

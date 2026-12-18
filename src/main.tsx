@@ -1,44 +1,15 @@
-import { StrictMode, useEffect } from 'react'
-import { createRoot } from 'react-dom/client'
-import { MotionConfig } from 'framer-motion'
-import App from './App'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import Root from './Root'
+import { preloadRoute } from './App'
 import './index.css'
 
-function PointerGlow() {
-  useEffect(() => {
-    const root = document.documentElement
-    let readyFrame = 0
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
-      root.style.setProperty('--pointer-x', `${event.clientX}px`)
-      root.style.setProperty('--pointer-y', `${event.clientY}px`)
-      if (!root.dataset.pointerReady && !readyFrame) {
-        readyFrame = window.requestAnimationFrame(() => {
-          root.dataset.pointerReady = 'true'
-          readyFrame = 0
-        })
-      }
-    }
+const container = document.getElementById('root')!
 
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      if (readyFrame) window.cancelAnimationFrame(readyFrame)
-      delete root.dataset.pointerReady
-      root.style.removeProperty('--pointer-x')
-      root.style.removeProperty('--pointer-y')
-    }
-  }, [])
-
-  return null
+if (container.hasChildNodes()) {
+  // Production: the HTML was prerendered, so attach to it instead of rebuilding it.
+  // Load the current page's code first so React can hydrate it straight away.
+  preloadRoute(window.location.pathname).finally(() => hydrateRoot(container, <Root />))
+} else {
+  // Dev server (no prerendered markup)
+  createRoot(container).render(<Root />)
 }
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {/* "user" honours the OS reduced-motion preference for all Framer Motion animations */}
-    <MotionConfig reducedMotion="user">
-      <PointerGlow />
-      <App />
-    </MotionConfig>
-  </StrictMode>,
-)

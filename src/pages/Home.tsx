@@ -14,7 +14,8 @@ import { Faq } from '@/components/sections/Faq'
 import { scrollWhenReady } from '@/utils/scroll'
 
 // Below-the-fold, form-heavy section is code-split
-const Contact = lazy(() => import('@/components/sections/Contact').then((m) => ({ default: m.Contact })))
+export const loadContact = () => import('@/components/sections/Contact').then((m) => ({ default: m.Contact }))
+const Contact = lazy(loadContact)
 
 export default function Home() {
   // Deep links like /#contact (and links arriving from service pages) scroll to their section

@@ -1,8 +1,8 @@
-import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 
 /**
- * Tiny History-API router (no extra dependency). Vercel rewrites every path to index.html,
- * so deep links like /services/seo work on refresh.
+ * Tiny History-API router (no extra dependency). Every route is prerendered to its own
+ * static HTML file at build time (see vite-plugins/seo.ts), so deep links work on refresh.
  */
 const EVT = 'vixrog:navigate'
 
@@ -15,8 +15,12 @@ export function navigate(to: string) {
   if (!to.includes('#')) window.scrollTo(0, 0)
 }
 
+/** Supplies the current path while rendering on the server (build-time prerender), where there is no `window`. */
+export const ServerPathContext = createContext<string | null>(null)
+
 export function usePathname() {
-  const [path, setPath] = useState(() => clean(window.location.pathname))
+  const serverPath = useContext(ServerPathContext)
+  const [path, setPath] = useState(() => (serverPath !== null ? clean(serverPath) : clean(window.location.pathname)))
   useEffect(() => {
     const on = () => setPath(clean(window.location.pathname))
     window.addEventListener('popstate', on)
