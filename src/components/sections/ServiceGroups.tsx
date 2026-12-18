@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Reveal } from '@/components/common/Reveal'
 import { serviceGroups } from '@/data/services'
@@ -28,20 +27,23 @@ export function ServiceGroups() {
                   <ChevronDown size={20} aria-hidden="true" className={`shrink-0 text-accent transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.ul id={`${uid}-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="overflow-hidden border-t border-line">
-                    {g.items.map((it) => (
-                      <li key={it.label} className="border-b border-line last:border-b-0">
-                        <Link to={`/services/${it.slug}`} className="group flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm text-muted transition-colors hover:bg-bg hover:text-white">
-                          {it.label}
-                          <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </motion.ul>
-                )}
-              </AnimatePresence>
+              {/* Always in the DOM so the service links are in the prerendered HTML; collapsed visually */}
+              <div
+                id={`${uid}-${i}`}
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                {...(isOpen ? {} : { inert: '' })}
+              >
+                <ul className="overflow-hidden border-t border-line">
+                  {g.items.map((it) => (
+                    <li key={it.label} className="border-b border-line last:border-b-0">
+                      <Link to={`/services/${it.slug}`} className="group flex w-full items-center justify-between gap-3 px-6 py-4 text-left text-sm text-muted transition-colors hover:bg-bg hover:text-white">
+                        {it.label}
+                        <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </Reveal>
         )

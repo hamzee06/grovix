@@ -25,6 +25,21 @@ try {
   assert.equal(canonical, `${siteOrigin}/`)
   assert.doesNotMatch(home, /yourdomain\.com/, 'homepage metadata should use the configured domain')
 
+  // Prerendered content: the real page is inside #root in the HTML the server sends (no JavaScript needed)
+  const rootHtml = (html, name) => {
+    const m = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<noscript>/)
+    assert.ok(m && m[1].length > 2000, `${name} should contain prerendered content inside #root`)
+    assert.match(m[1], /<h1[ >]/, `${name} should render an <h1>`)
+    assert.doesNotMatch(m[1], /opacity:\s*0[;"]/, `${name} must not ship hidden (opacity:0) content`)
+    assert.doesNotMatch(m[1], /visibility:\s*hidden/, `${name} must not ship visibility:hidden content`)
+    return m[1]
+  }
+  const homeRoot = rootHtml(home, 'home')
+  for (const needle of ['What we do', 'Selected work', 'Questions? We have', 'We offer website design and development', 'href="/services/seo"']) {
+    assert.ok(home.includes(needle) || homeRoot.includes(needle.replace("'", '&#x27;')), `home should contain "${needle}"`)
+  }
+  assert.match(home, /"@type":"FAQPage"/, 'home should have FAQPage JSON-LD')
+
   const assets = [...home.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((match) => match[1])
   assert.ok(assets.length > 0, 'built HTML should reference assets')
   for (const asset of assets) await get(asset)
@@ -63,8 +78,17 @@ try {
     assert.match(html, /property="og:title"/)
     assert.match(html, /name="twitter:image"/)
     assert.doesNotMatch(html, /<title>VIXROG \| Digital Growth/)
+    const body = rootHtml(html, slug)
+    assert.ok(body.includes('Frequently asked'), `${slug} should render its FAQ`)
+    assert.match(html, /"@type":"Service"/, `${slug} should have Service JSON-LD`)
+    assert.match(html, /"@type":"FAQPage"/, `${slug} should have FAQPage JSON-LD`)
     assert.ok(sitemap.includes(`<loc>${siteOrigin}/services/${slug}</loc>`), `${slug} should be included in the sitemap`)
   }
+
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'sitemap entries should have a lastmod date')
+  const notFound = await readFile(path.join(dist, '404.html'), 'utf8')
+  assert.match(notFound, /Page not found/, '404.html should contain the not-found page')
+  assert.match(notFound, /noindex/, '404.html should be noindex')
 
   console.log(`Smoke checks passed for home, ${slugs.length} service pages, metadata, assets, robots, and sitemap.`)
 } finally {

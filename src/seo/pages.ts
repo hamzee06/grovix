@@ -5,6 +5,7 @@
  * Keep this file free of browser APIs and `@/` imports so Node can load it.
  */
 import { serviceBySlug, serviceDetails } from '../data/serviceDetails'
+import { faqs as homeFaqs } from '../data/content'
 
 export interface SeoContext {
   siteUrl: string
@@ -24,8 +25,6 @@ export interface PageSeo {
   robots: string
   tags: Tag[]
   jsonLd: Record<string, unknown>[]
-  /** Plain-text fallback shown to crawlers/no-JS users (rendered into <noscript>) */
-  noscript: { h1: string; text: string }
 }
 
 export const BRAND = 'VIXROG'
@@ -85,6 +84,14 @@ function tagsFor(ctx: SeoContext, p: { title: string; description: string; canon
   ]
 }
 
+/** schema.org FAQPage. Only built from the same question/answer text that is visible on the page. */
+function faqPage(items: { q: string; a: string }[], canonical: string) {
+  return {
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${canonical}#faq`,
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+}
+
 export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path
 
@@ -96,11 +103,8 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       jsonLd: [
         { '@context': 'https://schema.org', ...organization(ctx) },
         { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${canonical}#website`, url: canonical, name: BRAND, description: HOME_DESCRIPTION, inLanguage: 'en', publisher: { '@id': `${canonical}#organization` } },
+        faqPage(homeFaqs, canonical),
       ],
-      noscript: {
-        h1: 'VIXROG: Built for Growth.',
-        text: 'VIXROG is a digital growth agency offering website development, SEO, social media marketing, Meta Ads management, AI automation and n8n workflow automation.',
-      },
     }
   }
 
@@ -113,7 +117,6 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       path, kind: 'privacy', title, description, canonical, robots: INDEX,
       tags: tagsFor(ctx, { title, description, canonical, robots: INDEX, ogType: 'website' }),
       jsonLd: [],
-      noscript: { h1: 'Privacy policy', text: 'Learn how VIXROG Technologies handles information collected through this website.' },
     }
   }
 
@@ -126,7 +129,6 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       path: '/review', kind: 'review', title, description, canonical, robots: 'noindex,follow',
       tags: tagsFor(ctx, { title, description, canonical, robots: 'noindex,follow', ogType: 'website' }),
       jsonLd: [],
-      noscript: { h1: 'Leave a review', text: description },
     }
   }
 
@@ -138,7 +140,6 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
       path: '/projects', kind: 'projects', title, description, canonical, robots: INDEX,
       tags: tagsFor(ctx, { title, description, canonical, robots: INDEX, ogType: 'website' }),
       jsonLd: [],
-      noscript: { h1: 'Our projects', text: description },
     }
   }
 
@@ -163,8 +164,8 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
             { '@type': 'ListItem', position: 2, name: detail.title, item: canonical },
           ],
         },
+        ...(detail.faqs.length ? [faqPage(detail.faqs, canonical)] : []),
       ],
-      noscript: { h1: detail.title, text: `${detail.tagline} ${detail.overview[0]}` },
     }
   }
 
@@ -177,6 +178,5 @@ export function getPageSeo(path: string, ctx: SeoContext): PageSeo {
     tags: tagsFor(ctx, { title, description, canonical: '', robots: 'noindex,follow', ogType: 'website' })
       .filter((t) => !(t.tag === 'link' && t.attrs.rel === 'canonical') && t.attrs.property !== 'og:url'),
     jsonLd: [],
-    noscript: { h1: 'Page not found', text: description },
   }
 }

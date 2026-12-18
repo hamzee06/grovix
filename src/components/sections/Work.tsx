@@ -64,7 +64,7 @@ export function Work({ allProjects = false }: { allProjects?: boolean }) {
   return (
     <section id="work" aria-labelledby="work-title" className="section-y">
       <div className="container-x">
-        <SectionHeading id="work-title" eyebrow="Our Work" title={allProjects ? 'All projects.' : 'Selected work.'} text="Explore the digital experiences and creative solutions behind our work." />
+        <SectionHeading as={allProjects ? 'h1' : 'h2'} id="work-title" eyebrow="Our Work" title={allProjects ? 'All projects.' : 'Selected work.'} text="Explore the digital experiences and creative solutions behind our work." />
         {displayedProjects.every((p) => p.kind === 'concept') && (
           <p className="mt-6 inline-block border border-dashed border-accent/40 px-3 py-1.5 text-xs text-accent/90">
             The projects below are concept demonstrations, not client work. Real projects will be added as they launch.

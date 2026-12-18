@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { faqs } from '@/data/content'
@@ -28,13 +27,16 @@ export function Faq() {
                     <Plus size={20} aria-hidden="true" className={`shrink-0 text-accent transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`${uid}-p${i}`} role="region" aria-labelledby={`${uid}-b${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} className="overflow-hidden">
-                      <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted md:text-base">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always in the DOM (so the answer is in the prerendered HTML); collapsed visually with a grid-rows transition */}
+                <div
+                  id={`${uid}-p${i}`} role="region" aria-labelledby={`${uid}-b${i}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                  {...(isOpen ? {} : { inert: '' })}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted md:text-base">{f.a}</p>
+                  </div>
+                </div>
               </div>
             )
           })}
